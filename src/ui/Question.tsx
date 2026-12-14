@@ -52,6 +52,12 @@ export function QuestionCard({ q, m, onDone, label }: { q: Question; m: Module; 
         <span>{m.title} · Lesson {q.lesson + 1}</span>
       </div>
       <h2 className="prompt">{q.prompt}</h2>
+      {q.kind !== 'place' && q.floor && (
+        <div className="qfloor">
+          <p className="muted small">Use the board: step through the beats or press Run before you answer.</p>
+          <Floor mode="lesson" set={q.floor.set} scheme={q.floor.scheme} coverage={q.floor.coverage} beat={q.floor.beat} sets={q.floor.sets} />
+        </div>
+      )}
 
       {q.kind === 'mc' && (
         <div className="options">

@@ -93,6 +93,17 @@ export class Repo {
     return { id, score, total, passed }
   }
 
+  /** Unscored practice: answered questions join spaced review with their rating; no attempt is stored. */
+  async recordPractice(moduleId: string, answers: TestAnswer[], startedAt: Date, now = new Date()) {
+    await this.db.session_log.add({ startedAt: startedAt.toISOString(), kind: 'practice', moduleId })
+    const sched = makeScheduler(await this.settings())
+    for (const a of answers) {
+      const row = (await this.db.fsrs_card.get(a.qid)) ?? toRow(a.qid, createEmptyCard(now))
+      const { card } = sched.next(fromRow(row), now, ratingFor(a.correct) as Grade)
+      await this.db.fsrs_card.put(toRow(a.qid, card))
+    }
+  }
+
   async logCoach(moduleId: string, note: string, now = new Date()) {
     await this.db.coach_log.add({ moduleId, doneAt: now.toISOString(), note })
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MODULES, allQuestions } from '.'
+import { MODULES, allQuestions, drawTest, testSize } from '.'
 
 // Guards every module file: broken references fail the build, not the learner.
 describe('course content', () => {
@@ -7,6 +7,14 @@ describe('course content', () => {
   for (const m of MODULES) {
     describe(m.title, () => {
       const src = new Set(m.sources.map((s) => s.id))
+      it('draws a test that covers every lesson at the right size', () => {
+        for (let k = 0; k < 20; k++) {
+          const t = drawTest(m)
+          expect(t.length).toBe(testSize(m))
+          expect(new Set(t.map((q) => q.id)).size).toBe(t.length)
+          for (let i = 0; i < m.lessons.length; i++) expect(t.some((q) => q.lesson === i)).toBe(true)
+        }
+      })
       it('has sources with https links and opened dates', () => {
         expect(m.sources.length).toBeGreaterThan(0)
         for (const s of m.sources) {

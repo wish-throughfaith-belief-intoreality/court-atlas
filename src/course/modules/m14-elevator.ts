@@ -3,7 +3,7 @@ import type { FloorSet } from '../../floor/engine'
 
 const OPENED = '2026-12-14'
 
-const ELEVATOR: FloorSet = {
+export const ELEVATOR: FloorSet = {
   id: 'elevator', name: 'Elevator doors', desc: 'Shooter runs through a gap between two screeners, who close it behind him.',
   beats: [
     { off: [[30, 62], [50, 14], [92, 12], [45, 52], [55, 52]], ball: [30, 62], types: { 1: 'cut' },
@@ -17,7 +17,7 @@ const ELEVATOR: FloorSet = {
   ],
 }
 
-const ELEVATOR_DECOY: FloorSet = {
+export const ELEVATOR_DECOY: FloorSet = {
   id: 'elevatorDecoy', name: 'Elevator decoy: back screen', desc: 'Sell the elevator, then the shooter back-screens a big.',
   beats: [
     { off: [[30, 62], [50, 14], [92, 12], [45, 52], [55, 52]], ball: [30, 62], types: { 1: 'cut' },

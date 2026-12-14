@@ -1,12 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { moduleById } from '../course'
+import { moduleById, testSize } from '../course'
 import { REGION_NAME } from '../course/types'
 import { LEVELS, isOpen, nextAttemptAt } from '../core/progress'
 import { useRepo } from './context'
 import { SourceList } from './Sources'
 
-export function ModulePage({ id, onBack, onLesson, onTest }: { id: string; onBack: () => void; onLesson: (i: number) => void; onTest: () => void }) {
+export function ModulePage({ id, onBack, onLesson, onTest, onPractice }: { id: string; onBack: () => void; onLesson: (i: number) => void; onTest: () => void; onPractice: () => void }) {
   const repo = useRepo()
   const m = moduleById(id)!
   const [note, setNote] = useState('')
@@ -55,7 +55,7 @@ export function ModulePage({ id, onBack, onLesson, onTest }: { id: string; onBac
 
       <div className="card">
         <h2>Module test</h2>
-        <p>{m.test.length} questions. Pass with {Math.ceil(m.test.length * m.passMark)} or more ({Math.round(m.passMark * 100)}%). You get feedback after every question, and every test question joins your spaced review afterwards.</p>
+        <p>{testSize(m)} questions, drawn from a pool of {m.test.length} so each attempt is different. Pass with {Math.ceil(testSize(m) * m.passMark)} or more ({Math.round(m.passMark * 100)}%). You get feedback after every question, and every test question joins your spaced review afterwards.</p>
         {done.size < m.lessons.length && <p className="muted">Finish the lessons first for the best shot. You can still take it now.</p>}
         <div className="actions">
           <button className="primary" disabled={!!wait} onClick={onTest}>{passed ? 'Take the retest' : attempts.length ? 'Retake the test' : 'Take the test'}</button>
@@ -70,6 +70,14 @@ export function ModulePage({ id, onBack, onLesson, onTest }: { id: string; onBac
           </table>
         )}
       </div>
+
+      {(m.practice?.length ?? 0) > 0 && (
+        <div className="card">
+          <h2>Practice and scenarios</h2>
+          <p>{m.practice!.length} unscored questions that apply the module to game situations, many on The Floor. Practise as often as you like; answered questions join your spaced review.</p>
+          <div className="actions"><button onClick={onPractice}>Start practice</button></div>
+        </div>
+      )}
 
       {coachLesson && (
         <div className="card">

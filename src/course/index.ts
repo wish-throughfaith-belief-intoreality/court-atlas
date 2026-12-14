@@ -14,6 +14,14 @@ import { m12 } from './modules/m12-named-sets'
 import { m13 } from './modules/m13-defensive-systems'
 import { m14 } from './modules/m14-elevator'
 import { m15 } from './modules/m15-inbounds'
+import * as d1 from './deepen/batch1'
+
+// Deeper practice banks and extra test-pool questions.
+m01.practice = d1.p01; m01.test.push(...d1.t01)
+m02.practice = d1.p02; m02.test.push(...d1.t02)
+m03.practice = d1.p03; m03.test.push(...d1.t03)
+m04.practice = d1.p04; m04.test.push(...d1.t04)
+m05.practice = d1.p05; m05.test.push(...d1.t05)
 
 /** Every written module. Add new modules here. */
 export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15].sort((a, b) => a.number - b.number)
@@ -54,7 +62,7 @@ export const PLANNED = PLAN.filter((p) => !MODULES.some((m) => m.id === p.id))
 export const moduleById = (id: string) => MODULES.find((m) => m.id === id)
 
 export function allQuestions(m: Module): Question[] {
-  return [...m.lessons.flatMap((l) => l.check), ...m.test]
+  return [...m.lessons.flatMap((l) => l.check), ...m.test, ...(m.practice ?? [])]
 }
 
 export function findQuestion(id: string): { q: Question; m: Module } | undefined {
@@ -62,4 +70,19 @@ export function findQuestion(id: string): { q: Question; m: Module } | undefined
     const q = allQuestions(m).find((x) => x.id === id)
     if (q) return { q, m }
   }
+}
+
+/** Size of one test attempt. */
+export const testSize = (m: Module) => Math.min(m.testSize ?? 12, m.test.length)
+
+/** Draw an attempt from the pool: one question per lesson first, then fill at random. */
+export function drawTest(m: Module, rand = Math.random): Question[] {
+  const pool = [...m.test].sort(() => rand() - 0.5)
+  const picked: Question[] = []
+  for (let l = 0; l < m.lessons.length; l++) {
+    const q = pool.find((x) => x.lesson === l && !picked.includes(x))
+    if (q) picked.push(q)
+  }
+  for (const q of pool) if (picked.length < testSize(m) && !picked.includes(q)) picked.push(q)
+  return picked.slice(0, testSize(m)).sort(() => rand() - 0.5)
 }

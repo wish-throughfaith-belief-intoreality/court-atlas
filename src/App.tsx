@@ -17,6 +17,7 @@ type View =
   | { at: 'module'; id: string }
   | { at: 'lesson'; id: string; i: number }
   | { at: 'test'; id: string }
+  | { at: 'practice'; id: string }
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'course', label: 'Course' },
@@ -38,13 +39,13 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0) }, [view, tab])
   if (!ready) return <div className="boot">Court Atlas</div>
   const sound = settings?.sound ?? true
-  const busy = view.at === 'test' || reviewing
+  const busy = view.at === 'test' || view.at === 'practice' || reviewing
 
   let body
   if (tab === 'course') {
     if (view.at === 'map') body = <CourseMap onOpen={(id) => setView({ at: 'module', id })} />
     else if (view.at === 'module')
-      body = <ModulePage id={view.id} onBack={() => setView({ at: 'map' })} onLesson={(i) => setView({ at: 'lesson', id: view.id, i })} onTest={() => setView({ at: 'test', id: view.id })} />
+      body = <ModulePage id={view.id} onBack={() => setView({ at: 'map' })} onLesson={(i) => setView({ at: 'lesson', id: view.id, i })} onTest={() => setView({ at: 'test', id: view.id })} onPractice={() => setView({ at: 'practice', id: view.id })} />
     else if (view.at === 'lesson') {
       const m = moduleById(view.id)!
       body = (
@@ -54,7 +55,7 @@ export default function App() {
           onNext={() => setView(view.i + 1 < m.lessons.length ? { at: 'lesson', id: view.id, i: view.i + 1 } : { at: 'test', id: view.id })}
         />
       )
-    } else body = <TestRunner moduleId={view.id} sound={sound} onExit={() => setView({ at: 'module', id: view.id })} onLesson={(i) => setView({ at: 'lesson', id: view.id, i })} />
+    } else body = <TestRunner moduleId={view.id} sound={sound} practice={view.at === 'practice'} onExit={() => setView({ at: 'module', id: view.id })} onLesson={(i) => setView({ at: 'lesson', id: view.id, i })} />
   } else if (tab === 'review') {
     body = reviewing ? <ReviewSession sound={sound} onExit={() => setReviewing(false)} /> : (
       <div className="card hero">

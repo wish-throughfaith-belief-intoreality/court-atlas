@@ -293,3 +293,4 @@ a { color: var(--accent2); }
 .ring span { display: flex; align-items: center; justify-content: center; }
 .kind { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; opacity: .85; margin-left: 4px }
 .k-video, .k-film { color: #f2994a } .k-research { color: #6fcf97 } .k-rules, .k-federation { color: #56ccf2 } .k-clinic, .k-book, .k-playbook { color: #bb8fce } .k-article { color: #aaa }
+.qfloor { margin: 8px 0 16px }

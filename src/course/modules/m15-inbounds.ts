@@ -3,7 +3,7 @@ import type { FloorSet } from '../../floor/engine'
 
 const OPENED = '2026-12-14'
 
-const BOX_STS: FloorSet = {
+export const BOX_STS: FloorSet = {
   id: 'boxSts', name: 'Box BLOB: screen the screener', desc: 'Box set under your own basket. Shooter back-screens, then gets a screen.',
   beats: [
     { off: [[38, 2], [36, 18], [64, 18], [36, 40], [64, 40]], ball: [38, 2], types: { 2: 'back' },
@@ -18,7 +18,7 @@ const BOX_STS: FloorSet = {
   ],
 }
 
-const SLOB: FloorSet = {
+export const SLOB: FloorSet = {
   id: 'slobBox', name: 'SLOB: zipper decoy, rip and slip', desc: 'Angled box from the sideline, after the Raptors\' short-clock SLOB.',
   beats: [
     { off: [[97, 62], [40, 44], [40, 18], [62, 44], [62, 18]], ball: [97, 62], types: { 2: 'cut', 3: 'back' },

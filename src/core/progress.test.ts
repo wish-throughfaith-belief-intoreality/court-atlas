@@ -51,11 +51,12 @@ describe('Repo', () => {
     expect(await repo.db.fsrs_card.count()).toBe(checkCount)
     expect((await repo.reviewQueue(day(0))).length).toBe(Math.min(checkCount, 12))
 
-    const answers = m.test.map((q, i) => ({ qid: q.id, lesson: q.lesson, correct: i !== 0, given: '' }))
+    const drawn = m.test.slice(0, 12)
+    const answers = drawn.map((q, i) => ({ qid: q.id, lesson: q.lesson, correct: i !== 0, given: '' }))
     const r = await repo.saveAttempt(m.id, answers, day(1), day(1))
     expect(r).toMatchObject({ score: 11, total: 12, passed: true })
     expect((await repo.levels()).get(m.id)).toBe(2)
-    expect(await repo.db.fsrs_card.count()).toBe(checkCount + m.test.length)
+    expect(await repo.db.fsrs_card.count()).toBe(checkCount + drawn.length)
 
     await repo.answerReview('t1-1', true, 2000, false, day(1))
     expect(await repo.db.review_log.count()).toBe(1)

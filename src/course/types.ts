@@ -58,6 +58,8 @@ interface QBase {
   prompt: string
   explain: string
   sources?: string[]
+  /** Optional board shown with the question (scenario questions). Not used by place questions, which carry their own. */
+  floor?: FloorRef
 }
 export interface MCQuestion extends QBase {
   kind: 'mc'
@@ -103,7 +105,12 @@ export interface Module {
   prereqs: string[]
   sources: Source[]
   lessons: Lesson[]
+  /** Test question pool. Each attempt draws testSize of them, at least one per lesson. */
   test: Question[]
+  /** How many pool questions one attempt uses. Default 12. */
+  testSize?: number
+  /** Unscored scenario and application questions: practise as often as you like. */
+  practice?: Question[]
   /** Share of points needed to pass, 0 to 1. */
   passMark: number
 }
