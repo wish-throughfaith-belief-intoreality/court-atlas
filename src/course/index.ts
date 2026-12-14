@@ -4,9 +4,12 @@ import { m02 } from './modules/m02-learning'
 import { m03 } from './modules/m03-defense-basics'
 import { m04 } from './modules/m04-shooting'
 import { m05 } from './modules/m05-handling'
+import { m06 } from './modules/m06-passing'
+import { m07 } from './modules/m07-spacing'
+import { m08 } from './modules/m08-pnr'
 
 /** Every written module. Add new modules here. */
-export const MODULES: Module[] = [m01, m02, m03, m04, m05].sort((a, b) => a.number - b.number)
+export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08].sort((a, b) => a.number - b.number)
 
 /** The course plan: modules still being written from sources. */
 const PLAN: { id: string; title: string; region: RegionId; tier: Tier }[] = [
