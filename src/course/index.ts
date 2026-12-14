@@ -2,9 +2,11 @@ import type { Module, Question, RegionId, Tier } from './types'
 import { m01 } from './modules/m01-footwork'
 import { m02 } from './modules/m02-learning'
 import { m03 } from './modules/m03-defense-basics'
+import { m04 } from './modules/m04-shooting'
+import { m05 } from './modules/m05-handling'
 
 /** Every written module. Add new modules here. */
-export const MODULES: Module[] = [m01, m02, m03].sort((a, b) => a.number - b.number)
+export const MODULES: Module[] = [m01, m02, m03, m04, m05].sort((a, b) => a.number - b.number)
 
 /** The course plan: modules still being written from sources. */
 const PLAN: { id: string; title: string; region: RegionId; tier: Tier }[] = [
