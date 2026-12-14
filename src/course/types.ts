@@ -22,7 +22,7 @@ export interface Source {
   kind?: SourceKind
 }
 
-export type SourceKind = 'article' | 'research' | 'rules' | 'federation' | 'clinic' | 'book' | 'video' | 'film' | 'playbook'
+export type SourceKind = 'article' | 'research' | 'rules' | 'federation' | 'clinic' | 'book' | 'video' | 'film' | 'playbook' | 'data'
 
 export const KIND_NAME: Record<SourceKind, string> = {
   article: 'Article',
@@ -34,6 +34,7 @@ export const KIND_NAME: Record<SourceKind, string> = {
   video: 'Video',
   film: 'Film breakdown',
   playbook: 'Pro / college playbook',
+  data: 'Stats / tracking data',
 }
 
 export interface Idea {
@@ -82,6 +83,26 @@ export interface PlaceQuestion extends QBase {
 }
 export type Question = MCQuestion | ShortQuestion | PlaceQuestion
 
+/**
+ * "By the numbers": a table of figures with where they came from.
+ * measured = counted or tracked data; study = a controlled study or meta-analysis;
+ * lore = a figure coaches repeat that no source here has measured; derived = our arithmetic from sourced numbers; rule = rule book.
+ */
+export type DataKind = 'measured' | 'study' | 'lore' | 'derived' | 'rule'
+export interface DataBlock {
+  title: string
+  kind: DataKind
+  /** Who, when, how many: the sample the numbers come from. */
+  sample: string
+  columns: string[]
+  rows: (string | number)[][]
+  /** What a coach should take from it. Mark inferences in the text. */
+  takeaways: string[]
+  /** Limits of the data. */
+  caveat?: string
+  sources: string[]
+}
+
 export interface Lesson {
   title: string
   objective: string
@@ -92,6 +113,8 @@ export interface Lesson {
   coachIt?: string
   /** Optional correction or caveat callout. */
   note?: string
+  /** Data tables shown after the key ideas. */
+  data?: DataBlock[]
 }
 
 export interface Module {
@@ -123,6 +146,14 @@ export const REGION_NAME: Record<RegionId, string> = {
   defense: 'Defense',
   drills: 'Drills and practice design',
   craft: 'Coaching craft',
+}
+
+export const DATA_KIND_NAME: Record<DataKind, string> = {
+  measured: 'Measured data',
+  study: 'Study result',
+  lore: 'Coaching lore (unmeasured)',
+  derived: 'Our arithmetic',
+  rule: 'Rule book',
 }
 
 export const LABEL_NAME: Record<Label, string> = {

@@ -7,6 +7,14 @@ describe('course content', () => {
   for (const m of MODULES) {
     describe(m.title, () => {
       const src = new Set(m.sources.map((s) => s.id))
+      it('has data tables with sourced, well-formed rows', () => {
+        for (const l of m.lessons) for (const d of l.data ?? []) {
+          expect(d.sources.length).toBeGreaterThan(0)
+          for (const s of d.sources) expect(src.has(s), `${d.title}: ${s}`).toBe(true)
+          for (const r of d.rows) expect(r.length, d.title).toBe(d.columns.length)
+          expect(d.takeaways.length).toBeGreaterThan(0)
+        }
+      })
       it('draws a test that covers every lesson at the right size', () => {
         for (let k = 0; k < 20; k++) {
           const t = drawTest(m)

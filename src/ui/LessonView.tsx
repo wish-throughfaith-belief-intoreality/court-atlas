@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { moduleById } from '../course'
-import { KIND_NAME, LABEL_NAME } from '../course/types'
+import { KIND_NAME, LABEL_NAME, DATA_KIND_NAME } from '../course/types'
 import { Floor } from '../floor/Floor'
 import { useRepo } from './context'
 import { QuestionCard } from './Question'
@@ -53,6 +53,25 @@ export function LessonView({ moduleId, index, onBack, onNext }: { moduleId: stri
             </ol>
             {l.note && <div className="callout">{l.note}</div>}
           </div>
+          {l.data?.map((d, i) => (
+            <div key={'d' + i} className="card data">
+              <div className="data-head">
+                <h2>By the numbers: {d.title}</h2>
+                <span className={`label-chip dk-${d.kind}`}>{DATA_KIND_NAME[d.kind]}</span>
+              </div>
+              <p className="muted small">Sample: {d.sample}</p>
+              <div className="table-wrap">
+                <table>
+                  <thead><tr>{d.columns.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+                  <tbody>{d.rows.map((r, ri) => <tr key={ri}>{r.map((v, ci) => <td key={ci}>{v}</td>)}</tr>)}</tbody>
+                </table>
+              </div>
+              <h3>What it means for you</h3>
+              <ul>{d.takeaways.map((t, ti) => <li key={ti}>{t}</li>)}</ul>
+              {d.caveat && <div className="callout">Limits: {d.caveat}</div>}
+              <p className="muted small">{d.sources.map((s, j) => <SourceRef key={s} m={m} id={s} sep={j > 0} />)}</p>
+            </div>
+          ))}
           {l.scenes?.map((sc, i) => (
             <div key={i} className="card scene">
               <h2>On the floor: {sc.title}</h2>

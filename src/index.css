@@ -292,7 +292,7 @@ a { color: var(--accent2); }
 .missed { padding-left: 18px; }
 .ring span { display: flex; align-items: center; justify-content: center; }
 .kind { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; opacity: .85; margin-left: 4px }
-.k-video, .k-film { color: #f2994a } .k-research { color: #6fcf97 } .k-rules, .k-federation { color: #56ccf2 } .k-clinic, .k-book, .k-playbook { color: #bb8fce } .k-article { color: #aaa }
+.k-video, .k-film { color: #f2994a } .k-research { color: #6fcf97 } .k-rules, .k-federation { color: #56ccf2 } .k-clinic, .k-book, .k-playbook { color: #bb8fce } .k-article { color: #aaa } .k-data { color: #6fcf97 }
 .qfloor { margin: 8px auto 16px; max-width: 560px }
 
 /* ---------------- Coach's Board ---------------- */
@@ -377,3 +377,16 @@ button.tool.on, button.small.on { border-color: var(--accent); background: rgba(
 .ink .pen { fill: rgba(255, 245, 210, 0.9); }
 .ink .zone { fill: rgba(242, 193, 78, 0.16); stroke: rgba(242, 193, 78, 0.7); stroke-width: 0.4; stroke-dasharray: 1 0.8; }
 @media (prefers-reduced-motion: reduce) { .court-board * { transition: none !important; } }
+/* By the numbers */
+.data-head { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.data-head h2 { margin: 0; }
+.table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+.data table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+.data th, .data td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.data th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.data h3 { font-size: 0.95rem; margin: 6px 0 4px; }
+.data ul { margin: 0 0 10px; padding-left: 20px; }
+.dk-measured, .dk-study { color: var(--good); border-color: rgba(61, 220, 151, 0.5); }
+.dk-lore { color: var(--hard); border-color: rgba(242, 193, 78, 0.5); }
+.dk-derived { color: var(--muted); }
+.dk-rule { color: var(--r-offense); border-color: rgba(76, 201, 240, 0.5); }

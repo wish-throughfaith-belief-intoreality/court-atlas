@@ -14,9 +14,12 @@ import { m12 } from './modules/m12-named-sets'
 import { m13 } from './modules/m13-defensive-systems'
 import { m14 } from './modules/m14-elevator'
 import { m15 } from './modules/m15-inbounds'
+import { m16 } from './modules/m16-rebounding'
 import * as d1 from './deepen/batch1'
 import * as d2 from './deepen/batch2'
 import * as d3 from './deepen/batch3'
+import { DATA } from './deepen/data'
+import { DATA_Q } from './deepen/batch4'
 
 // Deeper practice banks and extra test-pool questions.
 m01.practice = d1.p01; m01.test.push(...d1.t01)
@@ -35,8 +38,18 @@ m13.practice = d3.p13; m13.test.push(...d3.t13)
 m14.practice = d3.p14; m14.test.push(...d3.t14)
 m15.practice = d3.p15; m15.test.push(...d3.t15)
 
+// "By the numbers" tables: add their sources to the module and attach each table to its lesson.
+for (const d of DATA) {
+  const m = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15].find((x) => x.id === d.module)
+  if (!m) throw new Error('DATA names unknown module ' + d.module)
+  for (const src of d.sources) if (!m.sources.some((x) => x.id === src.id)) m.sources.push(src)
+  for (const b of d.blocks) (m.lessons[b.lesson].data ??= []).push(b.block)
+  const q = DATA_Q[d.module]
+  if (q) { (m.practice ??= []).push(...q.practice); m.test.push(...q.test) }
+}
+
 /** Every written module. Add new modules here. */
-export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15].sort((a, b) => a.number - b.number)
+export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15, m16].sort((a, b) => a.number - b.number)
 
 /** The course plan: modules still being written from sources. */
 const PLAN: { id: string; title: string; region: RegionId; tier: Tier }[] = [
@@ -46,6 +59,7 @@ const PLAN: { id: string; title: string; region: RegionId; tier: Tier }[] = [
   { id: 'passing', title: 'Passing and catching', region: 'fundamentals', tier: 'basics' },
   { id: 'defense-basics', title: 'On-ball and help-side defense', region: 'defense', tier: 'basics' },
   { id: 'spacing', title: 'Spacing and cutting', region: 'offense', tier: 'basics' },
+  { id: 'rebounding', title: 'Rebounding: where misses go and how to win them', region: 'fundamentals', tier: 'basics' },
   { id: 'pnr', title: 'The pick-and-roll, read from both sides', region: 'offense', tier: 'basics' },
   { id: 'drill-types', title: 'Drill types and when each fits', region: 'drills', tier: 'basics' },
   { id: 'practice', title: 'Building a practice', region: 'drills', tier: 'basics' },
