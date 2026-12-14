@@ -15,6 +15,8 @@ import { m13 } from './modules/m13-defensive-systems'
 import { m14 } from './modules/m14-elevator'
 import { m15 } from './modules/m15-inbounds'
 import * as d1 from './deepen/batch1'
+import * as d2 from './deepen/batch2'
+import * as d3 from './deepen/batch3'
 
 // Deeper practice banks and extra test-pool questions.
 m01.practice = d1.p01; m01.test.push(...d1.t01)
@@ -22,6 +24,16 @@ m02.practice = d1.p02; m02.test.push(...d1.t02)
 m03.practice = d1.p03; m03.test.push(...d1.t03)
 m04.practice = d1.p04; m04.test.push(...d1.t04)
 m05.practice = d1.p05; m05.test.push(...d1.t05)
+m06.practice = d2.p06; m06.test.push(...d2.t06)
+m07.practice = d2.p07; m07.test.push(...d2.t07)
+m08.practice = d2.p08; m08.test.push(...d2.t08)
+m09.practice = d2.p09; m09.test.push(...d2.t09)
+m10.practice = d2.p10; m10.test.push(...d2.t10)
+m11.practice = d3.p11; m11.test.push(...d3.t11)
+m12.practice = d3.p12; m12.test.push(...d3.t12)
+m13.practice = d3.p13; m13.test.push(...d3.t13)
+m14.practice = d3.p14; m14.test.push(...d3.t14)
+m15.practice = d3.p15; m15.test.push(...d3.t15)
 
 /** Every written module. Add new modules here. */
 export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15].sort((a, b) => a.number - b.number)

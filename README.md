@@ -21,7 +21,8 @@ Your progress lives in the browser (IndexedDB) on that laptop. Use **Settings â†
 
 - **Module â†’ lessons â†’ test.** Each lesson has an objective, sources to read first, key ideas, optional scenes on The Floor, quick check questions, and sometimes a "Coach it" task for real practice.
 - **Every key idea is labelled**: *rule* (from a rule book), *coaching convention* (what experienced coaches teach), *research* (from a study), or *contested* (sources disagree or the evidence is weak). Each one links its source.
-- **Tests**: about 12 questions; 80% passes. Multiple choice, short answers you mark against a model answer, and placement questions where you tap the court and are scored on distance in metres.
+- **Tests**: 12 questions drawn fresh each attempt from a bigger pool (at least one per lesson), answer options shuffled; 80% passes. Multiple choice, short answers you mark against a model answer, and placement questions where you tap the court and are scored on distance in metres.
+- **Practice and scenarios**: every module has a separate practice set of game situations and judgement calls, many with a board from The Floor to step through before answering. Practice doesn't count toward your level, but every question joins your review.
 - **Levels**: 0 Not started, 1 Studied (all lessons done), 2 Passed, 3 Fluent (passed again 7+ days after the first pass), 4 Applied (fluent plus a Coach it log).
 - **Review**: check and test questions you've met come back on a spaced schedule ([ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs), MIT).
 
@@ -39,6 +40,11 @@ Your progress lives in the browser (IndexedDB) on that laptop. Use **Settings â†
 | 8 | The pick-and-roll, read from both sides (The Floor) | Offense |
 | 9 | Drill types and when each fits | Drills and practice |
 | 10 | Building a practice | Drills and practice |
+| 11 | Offensive systems: motion, Princeton, flex, triangle (The Floor) | Offense |
+| 12 | Named sets: Horns, Spain, Chicago, Floppy (The Floor) | Offense |
+| 13 | Defensive systems: pack line, no-middle, zones, presses (The Floor) | Defense |
+| 14 | Elevator screen plays (The Floor) | Offense |
+| 15 | Out-of-bounds plays: BLOB and SLOB (The Floor) | Offense |
 
 Planned modules appear on the course map as "being written".
 
@@ -47,6 +53,7 @@ Planned modules appear on the course map as "being written".
 ```
 src/course          types, module list, content validation test
 src/course/modules  one file per module (sources, lessons, test)
+src/course/deepen   practice sets and extra test-pool questions per module
 src/core            levels, scoring, retake timing, FSRS rating (pure, tested)
 src/db              Dexie database and repository
 src/floor           The Floor engine (shadow DOM) and React wrapper

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { shuffle } from '../core/progress'
 import type { Module, Question } from '../course/types'
 import { Floor } from '../floor/Floor'
 import { SourceRef } from './Sources'
@@ -31,6 +32,9 @@ export function QuestionCard({ q, m, onDone, label }: { q: Question; m: Module; 
   }, [q.id, q.kind])
   useEffect(() => { if (result) next.current?.focus() }, [result])
 
+  // Options are shown in a fresh random order each time, so position never gives the answer away.
+  const order = useMemo(() => (q.kind === 'mc' ? shuffle(q.options.map((_, i) => i)) : []), [q])
+
   const finish = (correct: boolean, given: string) => setResult({ correct, given, latencyMs: Math.round(performance.now() - start.current) })
 
   useEffect(() => {
@@ -38,7 +42,7 @@ export function QuestionCard({ q, m, onDone, label }: { q: Question; m: Module; 
       if ((e.target as HTMLElement).tagName === 'TEXTAREA') return
       if (q.kind === 'mc' && !result) {
         const n = Number(e.key)
-        if (n >= 1 && n <= q.options.length) { setPicked(n - 1); finish(n - 1 === q.answer, q.options[n - 1]) }
+        if (n >= 1 && n <= order.length) { const i = order[n - 1]; setPicked(i); finish(i === q.answer, q.options[i]) }
       }
     }
     window.addEventListener('keydown', onKey)
@@ -61,16 +65,16 @@ export function QuestionCard({ q, m, onDone, label }: { q: Question; m: Module; 
 
       {q.kind === 'mc' && (
         <div className="options">
-          {q.options.map((o, i) => (
+          {order.map((i, pos) => { const o = q.options[i]; return (
             <button
               key={i}
               className={`option ${picked === i ? 'picked' : ''} ${result && i === q.answer ? 'answer' : ''}`}
               disabled={!!result}
               onClick={() => { setPicked(i); finish(i === q.answer, o) }}
             >
-              <kbd>{i + 1}</kbd> {o}
+              <kbd>{pos + 1}</kbd> {o}
             </button>
-          ))}
+          ) })}
         </div>
       )}
 
