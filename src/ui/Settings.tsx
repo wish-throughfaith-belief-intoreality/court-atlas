@@ -61,13 +61,13 @@ export function Settings() {
         <div className="grid">
           <label>Target recall rate<input type="number" step={0.01} min={0.7} max={0.97} value={s.requestRetention} onChange={(e) => set({ requestRetention: Number(e.target.value) })} />
             <span className="muted small">0.9 is the ts-fsrs default. Lower means fewer reviews and more forgetting.</span></label>
-          <label>Most recalls per warm-up<input type="number" min={3} max={30} value={s.warmupMax} onChange={(e) => set({ warmupMax: Number(e.target.value) })} /></label>
-          <label>Daily cap on recalls<input type="number" min={5} max={200} value={s.overdueCapPerDay} onChange={(e) => set({ overdueCapPerDay: Number(e.target.value) })} />
-            <span className="muted small">After a missed week, overdue recalls spread out instead of piling into one day.</span></label>
-          <label>New places per session<input type="number" min={0} max={3} value={s.newPerSession} onChange={(e) => set({ newPerSession: Number(e.target.value) })} /></label>
+          <label>Most questions per review<input type="number" min={3} max={50} value={s.reviewMax} onChange={(e) => set({ reviewMax: Number(e.target.value) })} /></label>
+          <label>Daily review cap<input type="number" min={5} max={200} value={s.dailyCap} onChange={(e) => set({ dailyCap: Number(e.target.value) })} />
+            <span className="muted small">After a missed week, overdue questions spread out instead of piling up.</span></label>
           <label>Weekly session target<input type="number" min={1} max={14} value={s.weeklyTarget} onChange={(e) => set({ weeklyTarget: Number(e.target.value) })} /></label>
-          <label className="check"><input type="checkbox" checked={s.sound} onChange={(e) => set({ sound: e.target.checked })} /> Sound on correct recalls</label>
-          <label className="check"><input type="checkbox" checked={s.twoMinuteDefault} onChange={(e) => set({ twoMinuteDefault: e.target.checked })} /> Enter starts two-minute mode</label>
+          <label>Days before a retest counts toward Fluent<input type="number" min={1} max={60} value={s.retestDays} onChange={(e) => set({ retestDays: Number(e.target.value) })} /></label>
+          <label>Hours before a failed test can be retaken<input type="number" min={0} max={168} value={s.retakeHours} onChange={(e) => set({ retakeHours: Number(e.target.value) })} /></label>
+          <label className="check"><input type="checkbox" checked={s.sound} onChange={(e) => set({ sound: e.target.checked })} /> Sound on correct answers</label>
         </div>
       </div>
     </div>

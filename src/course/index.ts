@@ -1,0 +1,47 @@
+import type { Module, Question, RegionId, Tier } from './types'
+import { m01 } from './modules/m01-footwork'
+
+/** Every written module. Add new modules here. */
+export const MODULES: Module[] = [m01].sort((a, b) => a.number - b.number)
+
+/** The course plan: modules still being written from sources. */
+const PLAN: { id: string; title: string; region: RegionId; tier: Tier }[] = [
+  { id: 'learning', title: 'How players learn skills', region: 'learning', tier: 'basics' },
+  { id: 'shooting', title: 'Shooting form and its mechanics', region: 'fundamentals', tier: 'basics' },
+  { id: 'handling', title: 'Ball handling and finishing', region: 'fundamentals', tier: 'basics' },
+  { id: 'passing', title: 'Passing and catching', region: 'fundamentals', tier: 'basics' },
+  { id: 'defense-basics', title: 'On-ball and help-side defense', region: 'defense', tier: 'basics' },
+  { id: 'spacing', title: 'Spacing and cutting', region: 'offense', tier: 'basics' },
+  { id: 'pnr', title: 'The pick-and-roll, read from both sides', region: 'offense', tier: 'basics' },
+  { id: 'drill-types', title: 'Drill types and when each fits', region: 'drills', tier: 'basics' },
+  { id: 'practice', title: 'Building a practice', region: 'drills', tier: 'basics' },
+  { id: 'feedback', title: 'Feedback and communication with teenagers', region: 'craft', tier: 'basics' },
+  { id: 'landing', title: 'Landing mechanics and injury-risk basics', region: 'biomechanics', tier: 'basics' },
+  { id: 'film', title: 'Film study: your own team', region: 'craft', tier: 'basics' },
+  { id: 'shell', title: 'Man-to-man shell and rotations', region: 'defense', tier: 'building' },
+  { id: 'coverages', title: 'Ball-screen coverages', region: 'defense', tier: 'building' },
+  { id: 'no-middle', title: 'No-middle defense', region: 'defense', tier: 'building' },
+  { id: 'zones', title: 'Zone defense: 2-3, 1-3-1 and box-and-1', region: 'defense', tier: 'building' },
+  { id: 'zone-offense', title: 'Attacking zones', region: 'offense', tier: 'building' },
+  { id: 'sets', title: 'Half-court sets: horns, pin downs, split, ghost', region: 'offense', tier: 'building' },
+  { id: 'transition', title: 'Transition offense and defense', region: 'offense', tier: 'building' },
+  { id: 'press', title: 'Presses and press breaks', region: 'defense', tier: 'building' },
+  { id: 'system', title: 'Choosing a system for your players', region: 'craft', tier: 'complex' },
+  { id: 'scouting', title: 'Scouting and game preparation', region: 'craft', tier: 'complex' },
+  { id: 'late-game', title: 'Game management and late-game situations', region: 'craft', tier: 'complex' },
+  { id: 'season', title: 'Planning a season of skill development', region: 'drills', tier: 'complex' },
+]
+export const PLANNED = PLAN.filter((p) => !MODULES.some((m) => m.id === p.id))
+
+export const moduleById = (id: string) => MODULES.find((m) => m.id === id)
+
+export function allQuestions(m: Module): Question[] {
+  return [...m.lessons.flatMap((l) => l.check), ...m.test]
+}
+
+export function findQuestion(id: string): { q: Question; m: Module } | undefined {
+  for (const m of MODULES) {
+    const q = allQuestions(m).find((x) => x.id === id)
+    if (q) return { q, m }
+  }
+}

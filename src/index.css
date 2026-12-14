@@ -238,3 +238,56 @@ label.check input { width: auto; }
   .stats { grid-template-columns: 1fr; }
   .hero h1 { font-size: 2rem; }
 }
+
+/* ---- course ---- */
+main.wide { max-width: 1240px; }
+.badge { margin-left: 6px; background: var(--accent2); color: #1a0f05; border-radius: 999px; padding: 0 7px; font-size: 0.75rem; font-weight: 850; }
+nav button.on .badge { background: #1a0f05; color: var(--accent2); }
+.tier h2 { margin-top: 30px; margin-bottom: 2px; }
+.tier > p { margin-bottom: 12px; }
+.tile { --glow: 0; }
+.tile.lvl-1 { --glow: 0.25; } .tile.lvl-2 { --glow: 0.55; } .tile.lvl-3 { --glow: 0.8; } .tile.lvl-4, .tile.lvl-5 { --glow: 1; }
+.tile.planned { opacity: 0.45; border-style: dashed; cursor: default; display: flex; }
+.tile-no { font-size: 0.75rem; font-weight: 800; color: var(--rc); }
+.tile-t { font-weight: 800; font-size: 1.05rem; line-height: 1.25; }
+.tile-lv { margin-top: auto; font-size: 0.82rem; color: var(--muted); display: flex; gap: 10px; align-items: center; width: 100%; }
+.module-head { border-top: 4px solid var(--rc); }
+.lesson-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.lesson-row { width: 100%; text-align: left; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: #1a1611; }
+.lesson-row > span:last-child { display: flex; flex-direction: column; gap: 2px; font-weight: 500; }
+.lesson-row .tick { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--line); font-weight: 850; }
+.lesson-row.done .tick { background: var(--good); color: #0c1f17; }
+.attempts { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+.attempts th, .attempts td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.attempts th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.attempts .ok { color: var(--good); font-weight: 700; } .attempts .no { color: var(--hard); }
+.sources { padding-left: 18px; } .sources li { margin-bottom: 8px; }
+a { color: var(--accent2); }
+.objective .label, .model .label { text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted); font-weight: 800; margin-bottom: 6px; }
+.read li { margin-bottom: 6px; }
+.ideas { padding-left: 20px; display: grid; gap: 14px; }
+.ideas li p { margin: 4px 0 0; }
+.label-chip { display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.lb-rule { color: var(--r-offense); border-color: rgba(76, 201, 240, 0.5); }
+.lb-research { color: var(--good); border-color: rgba(61, 220, 151, 0.5); }
+.lb-convention { color: var(--muted); }
+.lb-contested { color: var(--hard); border-color: rgba(242, 193, 78, 0.5); }
+.scene .floor-host, .qcard .floor-host { border-radius: 12px; overflow: hidden; margin-top: 10px; }
+.floor-frame { border-radius: 16px; overflow: hidden; }
+.qcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; border-top: 4px solid var(--accent); transition: border-color 0.2s; }
+.qcard.is-right { border-top-color: var(--good); }
+.qcard.is-wrong { border-top-color: var(--again); }
+.qmeta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.options { display: grid; gap: 8px; }
+.option { width: 100%; text-align: left; justify-content: flex-start; font-weight: 600; background: #1a1611; }
+.option.picked { border-color: var(--again); }
+.option.answer { border-color: var(--good); background: rgba(61, 220, 151, 0.12); }
+.model { background: #1a1611; border-radius: 12px; padding: 14px 16px; margin: 12px 0; border: 1px solid rgba(61, 220, 151, 0.35); }
+.model p { margin: 0; }
+.feedback { margin-top: 16px; animation: rise 0.25s ease; }
+.verdict { font-weight: 850; font-size: 1.2rem; margin-bottom: 4px; }
+.is-right .verdict { color: var(--good); } .is-wrong .verdict { color: var(--again); }
+.dot.miss { background: var(--again); }
+.moment.passed { border: 1px solid var(--accent); box-shadow: 0 0 60px -20px rgba(255, 122, 26, 0.8); animation: glowin 1.4s ease; }
+.missed { padding-left: 18px; }
+.ring span { display: flex; align-items: center; justify-content: center; }

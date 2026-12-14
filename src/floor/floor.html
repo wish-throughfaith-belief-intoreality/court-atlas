@@ -1,0 +1,81 @@
+<div class="wrap" id="wrap">
+  <div class="hdr">
+    <div>
+      <h1>The floor</h1>
+      <p class="sub">Move the ball. The defense slides to where it should be — zones and all.</p>
+    </div>
+    <button class="schip" id="wideBtn">Full court</button>
+  </div>
+
+  <div class="card" id="controls">
+    <div class="crow" data-menu="off">
+      <span class="clab" style="color:var(--ink)">Offense</span>
+      <button class="dd" id="offBtn"></button><span class="hint" id="offHint"></span>
+    </div>
+    <div class="crow" data-menu="cov">
+      <span class="clab" style="color:var(--red)">Defense</span>
+      <button class="dd" id="covBtn"></button><span class="hint" id="covHint"></span>
+    </div>
+    <div class="crow" data-menu="screen" id="screenRow">
+      <span class="clab" style="color:var(--blue)">Ball screen</span>
+      <button class="dd" id="screenBtn"></button><span class="hint" id="screenHint"></span>
+    </div>
+    <div class="crow layers">
+      <span class="clab" style="color:var(--mid)">Layers</span>
+      <span id="layerChips" style="display:contents"></span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i style="width:24px;height:24px;border-radius:50%;background:var(--ink)"></i>Offense 1–5</span>
+    <span><i style="width:24px;height:24px;border-radius:7px;border:2px dashed var(--red);background:#FBF7F2"></i>Defense X1–X5</span>
+    <span><i style="width:14px;height:14px;border-radius:50%;background:var(--ball)"></i>Ball</span>
+    <span id="ghostLegend" hidden><i style="width:24px;height:24px;border-radius:7px;border:1.5px dotted var(--faint)"></i><span id="ghostLegendTxt">Compare</span></span>
+  </div>
+
+  <div class="court" id="court">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="var(--cline)" stroke-width="2" vector-effect="non-scaling-stroke">
+        <rect x="33.67" y="58.57" width="32.67" height="41.43" fill="var(--paint)" vector-effect="non-scaling-stroke"/>
+        <path d="M 38 58.57 A 12 12.86 0 0 1 62 58.57" vector-effect="non-scaling-stroke"/>
+        <path d="M 38 58.57 A 12 12.86 0 0 0 62 58.57" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+        <path d="M 6 100 L 6 78.6 A 45 48.21 0 0 1 94 78.6 L 94 100" vector-effect="non-scaling-stroke"/>
+        <path d="M 41.67 88.75 A 8.33 8.93 0 0 1 58.33 88.75" vector-effect="non-scaling-stroke" opacity=".8"/>
+        <line x1="0" y1="0" x2="100" y2="0" vector-effect="non-scaling-stroke"/>
+      </g>
+      <line x1="44" y1="91.43" x2="56" y2="91.43" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      <ellipse cx="50" cy="88.75" rx="2.1" ry="2.25" fill="none" stroke="var(--ink)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+      <g id="zoneG"></g>
+    </svg>
+    <div class="lay" id="zoneLab"></div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" id="trailSvg" aria-hidden="true"></svg>
+    <div class="lay" id="ringLay"></div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" id="routeSvg" aria-hidden="true"></svg>
+    <div class="lay top" id="topLay"></div>
+  </div>
+
+  <div class="trans">
+    <button class="chip on" id="simBtn">Run it</button>
+    <button class="schip" id="revBtn">▶ Forward</button>
+    <button class="chip" id="restartBtn">Restart</button>
+    <div class="scrub" id="scrub"><div class="fill" id="scrubFill"></div></div>
+    <span class="blab" id="beatLabel">Beat 1 of 4</span>
+  </div>
+  <div class="row2">
+    <span class="rlab2" style="width:64px;flex:none">Speed</span>
+    <span id="speedChips" style="display:contents"></span>
+    <span class="rlab2" style="margin-left:14px">Jump to beat</span>
+    <span id="beatChips" style="display:contents"></span>
+  </div>
+  <div class="expl"><p class="k" id="actK"></p><p class="t" id="actT"></p></div>
+  <div class="expl d"><p class="k" id="defK"></p><p class="t" id="defT"></p></div>
+
+  <div class="spots"><span id="spotChips" style="display:contents"></span><span style="flex:1"></span><button class="chip" id="resetBtn">Reset spots</button></div>
+  <div class="notes">
+    <p><strong>Most open</strong> — ring on whichever offensive player has the biggest cushion right now, in feet, measured to the nearest defender. It's the read, not the answer: sometimes the open man is open because he can't shoot.</p>
+    <p><strong>Motion trail</strong> — faint dots for the last second of movement while the play runs or while you drag. It shows who actually moved and who stood still, the way a coach's marker leaves a line on the board.</p>
+    <p><strong>Compare</strong> — dotted outlines show where the other man-to-man would stand from the same spot: pick No middle and the outlines are denial Man to man (deny one pass away, help at the nail), and the other way round. Watch where the help comes from.</p>
+    <p>Drag the ball or any jersey and all five defenders re-solve. Run it to watch it done right, then turn a layer off and rebuild it yourself.</p>
+  </div>
+  <p class="foot">FIBA half court, 15 m × 14 m. Cushions are measured on that court and shown in feet.</p>
+</div>

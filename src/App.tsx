@@ -1,33 +1,72 @@
 import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { repo, RepoContext } from './ui/context'
-import { Today } from './ui/Today'
-import { Session } from './ui/Session'
-import { Atlas } from './ui/Atlas'
-import { Practice } from './ui/Practice'
-import { Journal } from './ui/Journal'
+import { CourseMap } from './ui/CourseMap'
+import { ModulePage } from './ui/ModulePage'
+import { LessonView } from './ui/LessonView'
+import { TestRunner } from './ui/TestRunner'
+import { ReviewSession } from './ui/ReviewSession'
+import { Progress } from './ui/Progress'
+import { FloorPage } from './ui/FloorPage'
 import { Settings } from './ui/Settings'
+import { moduleById } from './course'
 
-type Tab = 'today' | 'atlas' | 'practice' | 'journal' | 'settings'
+type Tab = 'course' | 'review' | 'floor' | 'progress' | 'settings'
+type View =
+  | { at: 'map' }
+  | { at: 'module'; id: string }
+  | { at: 'lesson'; id: string; i: number }
+  | { at: 'test'; id: string }
+
 const TABS: { id: Tab; label: string }[] = [
-  { id: 'today', label: 'Today' },
-  { id: 'atlas', label: 'Atlas' },
-  { id: 'practice', label: 'Practice' },
-  { id: 'journal', label: 'Journal' },
+  { id: 'course', label: 'Course' },
+  { id: 'review', label: 'Review' },
+  { id: 'floor', label: 'The Floor' },
+  { id: 'progress', label: 'Progress' },
   { id: 'settings', label: 'Settings' },
 ]
 
 export default function App() {
   const [ready, setReady] = useState(false)
-  const [tab, setTab] = useState<Tab>('today')
-  const [session, setSession] = useState<null | 'full' | 'two_minute'>(null)
+  const [tab, setTab] = useState<Tab>('course')
+  const [view, setView] = useState<View>({ at: 'map' })
+  const [reviewing, setReviewing] = useState(false)
   const settings = useLiveQuery(() => (ready ? repo.settings() : undefined), [ready])
+  const due = useLiveQuery(() => (ready ? repo.reviewQueue().then((q) => q.length) : 0), [ready, tab, view, reviewing])
 
-  useEffect(() => {
-    repo.init().then(() => setReady(true))
-  }, [])
-
+  useEffect(() => { repo.init().then(() => setReady(true)) }, [])
+  useEffect(() => { window.scrollTo(0, 0) }, [view, tab])
   if (!ready) return <div className="boot">Court Atlas</div>
+  const sound = settings?.sound ?? true
+  const busy = view.at === 'test' || reviewing
+
+  let body
+  if (tab === 'course') {
+    if (view.at === 'map') body = <CourseMap onOpen={(id) => setView({ at: 'module', id })} />
+    else if (view.at === 'module')
+      body = <ModulePage id={view.id} onBack={() => setView({ at: 'map' })} onLesson={(i) => setView({ at: 'lesson', id: view.id, i })} onTest={() => setView({ at: 'test', id: view.id })} />
+    else if (view.at === 'lesson') {
+      const m = moduleById(view.id)!
+      body = (
+        <LessonView
+          moduleId={view.id} index={view.i}
+          onBack={() => setView({ at: 'module', id: view.id })}
+          onNext={() => setView(view.i + 1 < m.lessons.length ? { at: 'lesson', id: view.id, i: view.i + 1 } : { at: 'test', id: view.id })}
+        />
+      )
+    } else body = <TestRunner moduleId={view.id} sound={sound} onExit={() => setView({ at: 'module', id: view.id })} onLesson={(i) => setView({ at: 'lesson', id: view.id, i })} />
+  } else if (tab === 'review') {
+    body = reviewing ? <ReviewSession sound={sound} onExit={() => setReviewing(false)} /> : (
+      <div className="card hero">
+        <p className="eyebrow">Spaced review</p>
+        <h1>{due ? `${due} question${due === 1 ? '' : 's'} due` : 'Nothing due'}</h1>
+        <p className="lead">Check questions join review when you finish a lesson; test questions join after you take a test. FSRS brings each one back just before you would forget it.</p>
+        <button className="primary huge" disabled={!due} onClick={() => setReviewing(true)}>Start review <kbd>Enter</kbd></button>
+      </div>
+    )
+  } else if (tab === 'floor') body = <FloorPage />
+  else if (tab === 'progress') body = <Progress />
+  else body = <Settings />
 
   return (
     <RepoContext.Provider value={repo}>
@@ -39,29 +78,17 @@ export default function App() {
           </svg>
           <span>Court Atlas</span>
         </div>
-        {!session && (
+        {!busy && (
           <nav>
             {TABS.map((t) => (
-              <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => setTab(t.id)}>{t.label}</button>
+              <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => { setTab(t.id); if (t.id === 'course') setView({ at: 'map' }) }}>
+                {t.label}{t.id === 'review' && due ? <span className="badge">{due}</span> : null}
+              </button>
             ))}
           </nav>
         )}
       </header>
-      <main>
-        {session ? (
-          <Session mode={session} sound={settings?.sound ?? true} onExit={() => setSession(null)} />
-        ) : tab === 'today' ? (
-          <Today onStart={setSession} />
-        ) : tab === 'atlas' ? (
-          <Atlas />
-        ) : tab === 'practice' ? (
-          <Practice />
-        ) : tab === 'journal' ? (
-          <Journal />
-        ) : (
-          <Settings />
-        )}
-      </main>
+      <main className={tab === 'floor' ? 'wide' : ''}>{body}</main>
     </RepoContext.Provider>
   )
 }
