@@ -8,10 +8,11 @@ import { TestRunner } from './ui/TestRunner'
 import { ReviewSession } from './ui/ReviewSession'
 import { Progress } from './ui/Progress'
 import { FloorPage } from './ui/FloorPage'
+import { BoardPage } from './board/BoardPage'
 import { Settings } from './ui/Settings'
 import { moduleById } from './course'
 
-type Tab = 'course' | 'review' | 'floor' | 'progress' | 'settings'
+type Tab = 'course' | 'review' | 'board' | 'floor' | 'progress' | 'settings'
 type View =
   | { at: 'map' }
   | { at: 'module'; id: string }
@@ -22,6 +23,7 @@ type View =
 const TABS: { id: Tab; label: string }[] = [
   { id: 'course', label: 'Course' },
   { id: 'review', label: 'Review' },
+  { id: 'board', label: "Coach's Board" },
   { id: 'floor', label: 'The Floor' },
   { id: 'progress', label: 'Progress' },
   { id: 'settings', label: 'Settings' },
@@ -65,7 +67,8 @@ export default function App() {
         <button className="primary huge" disabled={!due} onClick={() => setReviewing(true)}>Start review <kbd>Enter</kbd></button>
       </div>
     )
-  } else if (tab === 'floor') body = <FloorPage />
+  } else if (tab === 'board') body = <BoardPage sound={sound} />
+  else if (tab === 'floor') body = <FloorPage />
   else if (tab === 'progress') body = <Progress />
   else body = <Settings />
 
@@ -89,7 +92,7 @@ export default function App() {
           </nav>
         )}
       </header>
-      <main className={tab === 'floor' ? 'wide' : ''}>{body}</main>
+      <main className={tab === 'floor' || tab === 'board' ? 'wide' : ''}>{body}</main>
     </RepoContext.Provider>
   )
 }
