@@ -12,9 +12,11 @@ import { m10 } from './modules/m10-practice'
 import { m11 } from './modules/m11-offensive-systems'
 import { m12 } from './modules/m12-named-sets'
 import { m13 } from './modules/m13-defensive-systems'
+import { m14 } from './modules/m14-elevator'
+import { m15 } from './modules/m15-inbounds'
 
 /** Every written module. Add new modules here. */
-export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13].sort((a, b) => a.number - b.number)
+export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15].sort((a, b) => a.number - b.number)
 
 /** The course plan: modules still being written from sources. */
 const PLAN: { id: string; title: string; region: RegionId; tier: Tier }[] = [
@@ -38,6 +40,7 @@ const PLAN: { id: string; title: string; region: RegionId; tier: Tier }[] = [
   { id: 'systems-offense', title: 'Offensive systems: motion, Princeton, flex, triangle', region: 'offense', tier: 'building' },
   { id: 'named-sets', title: 'Named sets: Horns, Spain, Chicago, Floppy', region: 'offense', tier: 'building' },
   { id: 'systems-defense', title: 'Defensive systems: pack line, no-middle, zones', region: 'defense', tier: 'building' },
+  { id: 'elevator', title: 'Elevator screen plays', region: 'offense', tier: 'building' },
   { id: 'blob-slob', title: 'Out-of-bounds plays (BLOB and SLOB)', region: 'offense', tier: 'building' },
   { id: 'transition', title: 'Transition offense and defense', region: 'offense', tier: 'building' },
   { id: 'press', title: 'Presses and press breaks', region: 'defense', tier: 'building' },
