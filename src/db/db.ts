@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
+import type { Play } from '../board/model'
 import type { Attempt, CoachLog, FsrsCardRow, LessonDone, ReviewLog, SessionLog, Settings } from '../core/types'
 
 // IndexedDB through Dexie (Apache-2.0). Course content lives in code
@@ -13,6 +14,7 @@ export class AtlasDB extends Dexie {
   session_log!: EntityTable<SessionLog, 'id'>
   settings!: EntityTable<Settings, 'id'>
   meta!: EntityTable<{ key: string; value: unknown }, 'key'>
+  play!: EntityTable<Play, 'id'>
 
   constructor(name = 'court-atlas-course') {
     super(name)
@@ -26,8 +28,10 @@ export class AtlasDB extends Dexie {
       settings: 'id',
       meta: 'key',
     })
+    // v2: plays drawn on the Coach's Board
+    this.version(2).stores({ play: '++id, updatedAt, from' })
   }
 }
 
 export const db = new AtlasDB()
-export const TABLES = ['lesson_done', 'attempt', 'coach_log', 'fsrs_card', 'review_log', 'session_log', 'settings', 'meta'] as const
+export const TABLES = ['lesson_done', 'attempt', 'coach_log', 'fsrs_card', 'review_log', 'session_log', 'settings', 'meta', 'play'] as const

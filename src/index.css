@@ -294,3 +294,86 @@ a { color: var(--accent2); }
 .kind { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; opacity: .85; margin-left: 4px }
 .k-video, .k-film { color: #f2994a } .k-research { color: #6fcf97 } .k-rules, .k-federation { color: #56ccf2 } .k-clinic, .k-book, .k-playbook { color: #bb8fce } .k-article { color: #aaa }
 .qfloor { margin: 8px auto 16px; max-width: 560px }
+
+/* ---------------- Coach's Board ---------------- */
+.board-hero h1 { font-size: 2.2rem; }
+.row.gap { gap: 8px; align-items: center; }
+.play-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.play-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.play-card .thumb { padding: 0; border: 0; border-radius: 0; background: none; display: block; }
+.play-card .thumb svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.pc-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+
+.board-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.board-head h2 { margin: 0; flex: 1; }
+.play-name { flex: 1; font-size: 1.3rem; font-weight: 800; background: transparent; border: 1px solid transparent; padding: 4px 8px; }
+.play-name:hover, .play-name:focus { border-color: var(--line); }
+.board-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.board-tools.col { margin: 10px 0; }
+.board-tools .sep { width: 1px; height: 26px; background: var(--line); margin: 0 4px; }
+button.tool { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; font-size: 0.9rem; }
+button.tool.on, button.small.on { border-color: var(--accent); background: rgba(255, 122, 26, 0.16); color: #fff; }
+.ti { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tool-tip { margin: 6px 0 10px; min-height: 1.3em; }
+.board-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+@media (max-width: 900px) { .board-main { grid-template-columns: 1fr; } }
+.board-court { max-width: 760px; width: 100%; }
+.board-side { display: flex; flex-direction: column; gap: 12px; }
+.board-side h3 { margin: 0; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.stepchip { width: 38px; height: 38px; padding: 0; border-radius: 10px; font-weight: 800; }
+.stepchip.on { border-color: var(--accent); background: rgba(255, 122, 26, 0.18); }
+.stepchip.empty:not(.on) { opacity: 0.55; border-style: dashed; }
+.transport { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fld { display: flex; flex-direction: column; gap: 4px; }
+.fld input, .fld textarea { width: 100%; }
+.hint { background: rgba(242, 193, 78, 0.12); border-radius: 10px; padding: 8px 10px; }
+.eyebrow.good { color: var(--good); }
+.eyebrow.miss { color: var(--again); }
+.verdicts { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+.verdicts li { padding: 6px 10px; border-radius: 10px; border-left: 4px solid; background: rgba(255, 255, 255, 0.03); }
+.verdicts li.ok { border-color: var(--good); }
+.verdicts li.no { border-color: var(--again); }
+.legend-lines { display: flex; flex-wrap: wrap; gap: 10px 16px; color: var(--muted); }
+.legend-lines span { display: inline-flex; align-items: center; gap: 6px; }
+.legend-lines svg { width: 40px; height: 10px; overflow: visible; }
+
+/* the court itself: a chalkboard */
+.court-board { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 14px; touch-action: none; user-select: none; cursor: crosshair; box-shadow: 0 20px 50px -25px rgba(0, 0, 0, 0.8); }
+.court-board.tool-move { cursor: grab; }
+.court-board.tool-erase { cursor: not-allowed; }
+.court-board.ro { cursor: default; }
+.court-lines { stroke: rgba(236, 240, 232, 0.55); stroke-width: 0.45; }
+.court-lines .floor { fill: #1f3a33; stroke: rgba(236, 240, 232, 0.4); }
+.court-lines .paint { fill: #234239; }
+.court-lines .board-line { stroke: rgba(236, 240, 232, 0.85); stroke-width: 0.8; }
+.court-lines .rim { stroke: #ff9a4d; stroke-width: 0.6; }
+.tok text { font-size: 3.2px; font-weight: 850; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.tok.off circle { fill: #f4ece2; stroke: #1f3a33; stroke-width: 0.5; }
+.tok.off.has circle { stroke: #ff9a4d; stroke-width: 0.8; }
+.tok.off text { fill: #16130f; }
+.tok.def rect { fill: rgba(255, 93, 115, 0.12); stroke: #ff7c8f; stroke-width: 0.45; stroke-dasharray: 1 0.6; }
+.tok.def text { fill: #ffb3be; font-size: 2.5px; }
+.ball { fill: #ff8a33; stroke: #3a1a05; stroke-width: 0.3; }
+.ln { fill: none; stroke-width: 0.65; stroke-linecap: round; stroke-linejoin: round; }
+.ln .head, .ln.head { stroke: none; }
+.ln.cut path:not(.hitpad), path.ln.cut { stroke: #f4ece2; }
+.ln.cut .head, polygon.ln.cut { fill: #f4ece2; }
+.ln.pass path:not(.hitpad), path.ln.pass { stroke: #ffb347; stroke-dasharray: 1.6 1.2; }
+.ln.pass .head, polygon.ln.pass { fill: #ffb347; }
+.ln.dribble path:not(.hitpad), path.ln.dribble { stroke: #4cc9f0; }
+.ln.dribble .head, polygon.ln.dribble { fill: #4cc9f0; }
+.ln.screen path:not(.hitpad), path.ln.screen, .ln.screen .bar, line.ln.screen { stroke: #c4a7ff; }
+.ln.screen .bar, line.ln.screen.bar { stroke-width: 1.3; }
+.ln.d path:not(.hitpad) { stroke: #ff7c8f; stroke-width: 0.4; opacity: 0.7; }
+.ln.d .head { fill: #ff7c8f; opacity: 0.7; }
+.ln.ghost { opacity: 0.45; }
+.ln.ghost path:not(.hitpad) { stroke-dasharray: 0.8 0.8; }
+.ln.live { opacity: 0.85; }
+.ln .hitpad { stroke: transparent; stroke-width: 3; }
+.tool-erase .ln:hover path:not(.hitpad), .tool-erase .ink path:hover { stroke: var(--again) !important; fill-opacity: 0.6; }
+.lines.faded { opacity: 0.35; }
+.ln .lab { font-size: 2.3px; fill: rgba(244, 236, 226, 0.85); stroke: #1f3a33; stroke-width: 0.6; paint-order: stroke; text-anchor: middle; font-weight: 700; }
+.ink .pen { fill: rgba(255, 245, 210, 0.9); }
+.ink .zone { fill: rgba(242, 193, 78, 0.16); stroke: rgba(242, 193, 78, 0.7); stroke-width: 0.4; stroke-dasharray: 1 0.8; }
+@media (prefers-reduced-motion: reduce) { .court-board * { transition: none !important; } }

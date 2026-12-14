@@ -994,6 +994,17 @@ requestAnimationFrame(tick);
 return {
   destroy() { DEAD = true; clearInterval(TIMER); if (RO) RO.disconnect(); shadow.innerHTML = ""; },
   answer() { return QUIZ ? quizTarget() : null; },
+  /* New for the Coach's Board: every set with its beats and the solved defense per beat. */
+  library(schemeId) {
+    const keep = S.setId, sc = schemeId || "man";
+    const out = OFF_SETS.filter(o => BEATS[o.id]).map(o => {
+      S.setId = o.id;
+      return { id: o.id, name: o.name, desc: o.desc, beats: BEATS[o.id].map((b, i) => Object.assign({}, b, {
+        def: keyDefense(sc, i).map(d => [+d.x.toFixed(1), +d.y.toFixed(1)]) })) };
+    });
+    S.setId = keep;
+    return out;
+  },
 };
 
 }

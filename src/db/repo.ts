@@ -6,6 +6,7 @@ import { ratingFor } from '../core/rating'
 import { startOfDay } from '../core/week'
 import { MODULES, findQuestion, moduleById } from '../course'
 import type { Module, Question } from '../course/types'
+import type { Play } from '../board/model'
 
 export function toRow(itemId: string, c: Card): FsrsCardRow {
   return {
@@ -142,6 +143,40 @@ export class Repo {
       await this.db.review_log.add({ itemId, moduleId: f.m.id, rating, correct, latencyMs, reviewedAt: now.toISOString(), stabilityBefore: prev.stability, stateBefore: prev.state })
     })
     return rating
+  }
+
+  /* ---------------- Coach's Board ---------------- */
+
+  async plays(): Promise<Play[]> {
+    return (await this.db.play.orderBy('updatedAt').reverse().toArray())
+  }
+  async savePlay(p: Play): Promise<number> {
+    const row = structuredClone(p)
+    return (await this.db.play.put(row)) as number
+  }
+  async deletePlay(id: number) {
+    await this.db.play.delete(id)
+    const ids = await this.db.fsrs_card.where('itemId').startsWith(`predict:play-${id}:`).primaryKeys()
+    await this.db.fsrs_card.bulkDelete(ids)
+  }
+
+  /** A "Predict the play" answer. The step joins its own spaced schedule (kept apart from course review). */
+  async recordPredict(itemId: string, correct: boolean, now = new Date()) {
+    const sched = makeScheduler(await this.settings())
+    const row = (await this.db.fsrs_card.get(itemId)) ?? toRow(itemId, createEmptyCard(now))
+    const { card } = sched.next(fromRow(row), now, ratingFor(correct) as Grade)
+    await this.db.fsrs_card.put(toRow(itemId, card))
+    if (!(await this.db.session_log.where('startedAt').aboveOrEqual(startOfDay(now).toISOString()).filter((x) => x.kind === 'predict').count()))
+      await this.db.session_log.add({ startedAt: now.toISOString(), kind: 'predict' })
+    return card
+  }
+  /** Predict steps due now, most overdue first. */
+  async predictDue(now = new Date()): Promise<FsrsCardRow[]> {
+    const rows = await this.db.fsrs_card.where('itemId').startsWith('predict:').toArray()
+    return rows.filter((r) => r.due <= now.toISOString()).sort((a, b) => a.due.localeCompare(b.due))
+  }
+  async predictCards(): Promise<FsrsCardRow[]> {
+    return this.db.fsrs_card.where('itemId').startsWith('predict:').toArray()
   }
 
   async exportAll() {

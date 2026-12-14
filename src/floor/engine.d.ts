@@ -26,5 +26,7 @@ export interface FloorOptions {
 export interface FloorHandle {
   destroy(): void
   answer(): { x: number; y: number } | null
+  /** Every set (built in plus opts.sets) with the solved defense for each beat. */
+  library(schemeId?: string): (FloorSet & { beats: (FloorBeat & { def: [number, number][] })[] })[]
 }
 export function createFloor(host: HTMLElement, opts?: FloorOptions): FloorHandle

@@ -61,7 +61,7 @@ export interface CoachLog {
 export interface SessionLog {
   id?: number
   startedAt: string
-  kind: 'lesson' | 'test' | 'review' | 'practice'
+  kind: 'lesson' | 'test' | 'review' | 'practice' | 'predict'
   moduleId?: string
 }
 
