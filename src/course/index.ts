@@ -7,9 +7,11 @@ import { m05 } from './modules/m05-handling'
 import { m06 } from './modules/m06-passing'
 import { m07 } from './modules/m07-spacing'
 import { m08 } from './modules/m08-pnr'
+import { m09 } from './modules/m09-drill-types'
+import { m10 } from './modules/m10-practice'
 
 /** Every written module. Add new modules here. */
-export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08].sort((a, b) => a.number - b.number)
+export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10].sort((a, b) => a.number - b.number)
 
 /** The course plan: modules still being written from sources. */
 const PLAN: { id: string; title: string; region: RegionId; tier: Tier }[] = [

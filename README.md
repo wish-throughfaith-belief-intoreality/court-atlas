@@ -1,56 +1,56 @@
 # Court Atlas
 
-A laptop web app for learning basketball coaching, from the basics to complex concepts, with spaced retrieval. Built from the Court Atlas blueprint (build step 2: the plain review loop plus a practice builder, before the explorable world).
+A laptop web app for learning to coach basketball. It is a course: **modules** built from real, cited sources, split into **lessons**, each module ending in a scored **test** you work toward. The Floor, an animated court, is built into lessons and into questions where you place a defender.
 
 ## Run it
 
 You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
+git clone https://github.com/wish-throughfaith-belief-intoreality/court-atlas.git
+cd court-atlas
 npm install
 npm run dev        # open the printed http://localhost:5173 link
 ```
 
-To install it as an offline app: `npm run build && npm run preview`, open the link in Chrome or Edge, then use the install icon in the address bar.
+Already cloned? `git pull && npm install && npm run dev`.
 
-Your data lives in the browser (IndexedDB) on that laptop. Use **Settings → Export everything** now and then; clearing browser data would erase it.
+Your progress lives in the browser (IndexedDB) on that laptop. Use **Settings → Export** now and then; clearing browser data would erase it.
 
-## What is in this slice
+## How the course works
 
-| Screen | What it does |
-| --- | --- |
-| Today | Starts a ~10 minute session (warm-up recalls, then one new place) or a two-minute warm-up only. Weekly target ring, no streaks. |
-| Session | Guess-first for new places, short teaching steps, then recall. Hint ladder (Alt+H) whose rung sets the FSRS rating. Keyboard: Enter, Alt+H, 1/2/3, Y/N. Swish sound and animation on unaided correct recalls only. |
-| Atlas | The 12 Spine stops in 7 regions, with level (0 to 5), glow (current retrievability), locks, scouting of locked places, and card editing. |
-| Practice | Build a practice plan from segments (drill, type, minutes, cues, place). Rule-based questions from the Learning science stops. Marking a plan as run logs it toward level 4. |
-| Journal | This week's recalls by rating, misconceptions from missed guesses, court log. |
-| Settings | Export/import, target recall rate, caps, weekly target, sound. |
+- **Module → lessons → test.** Each lesson has an objective, sources to read first, key ideas, optional scenes on The Floor, quick check questions, and sometimes a "Coach it" task for real practice.
+- **Every key idea is labelled**: *rule* (from a rule book), *coaching convention* (what experienced coaches teach), *research* (from a study), or *contested* (sources disagree or the evidence is weak). Each one links its source.
+- **Tests**: about 12 questions; 80% passes. Multiple choice, short answers you mark against a model answer, and placement questions where you tap the court and are scored on distance in metres.
+- **Levels**: 0 Not started, 1 Studied (all lessons done), 2 Passed, 3 Fluent (passed again 7+ days after the first pass), 4 Applied (fluent plus a Coach it log).
+- **Review**: check and test questions you've met come back on a spaced schedule ([ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs), MIT).
 
-## How it decides things
+## Modules so far
 
-- **Scheduling:** [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT), `request_retention` 0.9 by default.
-- **Hint rung → rating:** rung 0 correct = Good (or Easy), rung 1–2 = Hard, rung 3–4 or missed = Again. A starting guess to tune from your logs. See `src/core/rating.ts`.
-- **Levels:** `src/core/mastery.ts`. 1 Spotted = a guess or review; 2 Recalled = correct after a 20h+ gap; 3 Fluent = every card's stability ≥ 21 days and last answer unaided; 4 Applied = fluent plus a logged real use. Levels never drop; glow does. Dials live in `MASTERY_RULES`.
-- **Unlocking:** a place opens when every prerequisite is at level 2. Locked places can always be scouted.
-- **Warm-up:** due cards, lowest retrievability first, regions interleaved, capped per session and per day.
+| # | Module | Region |
+| --- | --- | --- |
+| 1 | Footwork foundations | Fundamentals |
+| 2 | How players learn skills | Learning science |
+| 3 | On-ball and help-side defense (The Floor) | Defense |
+| 4 | Shooting form and its mechanics | Fundamentals |
+| 5 | Ball handling and finishing | Fundamentals |
+| 6 | Passing and catching | Fundamentals |
+| 7 | Spacing and the court (The Floor) | Offense |
+| 8 | The pick-and-roll, read from both sides (The Floor) | Offense |
+| 9 | Drill types and when each fits | Drills and practice |
+| 10 | Building a practice | Drills and practice |
+
+Planned modules appear on the course map as "being written".
 
 ## Code map
 
 ```
-src/core   pure logic + tests (rating, mastery, queue, plan checks)
-src/db     Dexie database, seed content, repository (FSRS calls, export/import)
-src/ui     React screens
+src/course          types, module list, content validation test
+src/course/modules  one file per module (sources, lessons, test)
+src/core            levels, scoring, retake timing, FSRS rating (pure, tested)
+src/db              Dexie database and repository
+src/floor           The Floor engine (shadow DOM) and React wrapper
+src/ui              course map, module, lesson, test, review, progress, settings
 ```
 
-`npm test` runs the unit tests. Storage is IndexedDB via Dexie (Apache-2.0) rather than the blueprint's sqlite-wasm/OPFS, because it needs no special server headers; tables follow the blueprint's data model.
-
-## Seed content
-
-`src/db/seed.ts` holds the 12 Spine places with three cue cards each. Claude drafted them; papers named in source notes are cited from memory and should be checked. Edit cards in the Atlas.
-
-## Next build steps (from the blueprint)
-
-3. World map (PixiJS) with fog, levels and glow
-4. Tutor server for Claude (guess-first, hints, authoring, practice-plan questions)
-5. Court and film: drill cards, rep planner, freeze-frame clips
-6. Teach-back for level 5
+`npm test` runs the logic tests and validates every module (sources have links and dates, ids are unique, every lesson is tested).
