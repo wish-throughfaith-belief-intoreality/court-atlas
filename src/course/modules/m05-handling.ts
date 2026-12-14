@@ -13,6 +13,7 @@ export const m05: Module = {
   passMark: 0.8,
   goal: 'Teach handling that holds up against a defender (pace, protection, a move and a counter) and a layup progression that goes from no ball to finishing through a chaser.',
   sources: [
+    { id: 'jrnba-dribble', author: 'Jr. NBA', year: 'n.d.', title: 'Dribbling', url: 'https://jr.nba.com/dribbling', opened: OPENED, kind: 'federation' },
     { id: 'haefner-handle', author: 'Haefner, J.', year: 'n.d.', title: '5 things you need to know to be a good ball handler', publisher: 'Breakthrough Basketball', url: 'https://www.breakthroughbasketball.com/fundamentals/everything-good-ball-handler', opened: OPENED },
     { id: 'huber-layup', author: 'Huber, J.', year: 'n.d.', title: 'Tired of missed layups? Teach young players the right way with these youth finishing drills', publisher: 'Breakthrough Basketball', url: 'https://www.breakthroughbasketball.com/coaching/layup-drill-progression', opened: OPENED },
     { id: 'kelbick-layup', author: 'Kelbick, D.', year: 'n.d.', title: 'Basic lay-ups', publisher: 'Breakthrough Basketball', url: 'https://www.breakthroughbasketball.com/fundamentals/layups', opened: OPENED },
@@ -39,6 +40,7 @@ export const m05: Module = {
       read: [{ source: 'haefner-handle', note: 'points 2–4' }],
       ideas: [
         { text: 'Dribble at any speed with either hand, eyes up, from a walk to a sprint.', label: 'convention', sources: ['haefner-handle'] },
+        { text: 'The NBA\'s youth curriculum gives the base cues: "Keep your head up and your eyes on the game," fingertips not palm, bounce no higher than the waist, and shield the ball with your body and off arm.', label: 'convention', sources: ['jrnba-dribble'] },
         { text: 'Change of pace beats defenders: walk, slow, medium, fast, full. The defender has to guess your speed as well as your direction.', label: 'convention', sources: ['haefner-handle'] },
         { text: 'The back-up dribble gets a handler out of pressure while protecting the ball. Drill it with a sprint, hockey stop, and a few shuffle steps backward.', label: 'convention', sources: ['haefner-handle'] },
       ],

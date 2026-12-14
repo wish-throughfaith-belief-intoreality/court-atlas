@@ -13,6 +13,7 @@ export const m03: Module = {
   passMark: 0.8,
   goal: 'Teach a man-to-man defender where to stand and how to move: on the ball, one pass away, two passes away, closing out and helping. You will place defenders on The Floor and be scored on it.',
   sources: [
+    { id: 'uw-pack3', author: 'University of Washington Women\'s Basketball', year: 'n.d.', title: 'Pack Line defense (team playbook)', url: 'https://static.arkansasrazorbacks.com/pdf/wbasketball/nabes/UWPACKLINE9142013.pdf', opened: OPENED, kind: 'playbook' },
     { id: 'jhuber-m2m', author: 'Huber, J.', year: 'n.d.', title: 'Man to man defense (coaching clinic notes)', publisher: 'ncacoach.org', url: 'https://ncacoach.org/wp-content/uploads/2022/07/BB-Jim-Huber-Man-to-Man-Defense.pdf', opened: OPENED, kind: 'clinic' },
     { id: 'bb-help', author: 'Breakthrough Basketball', year: 'n.d.', title: 'Basketball weak side defense and how to establish good help positioning', url: 'https://www.breakthroughbasketball.com/defense/help-positioning', opened: OPENED },
     { id: 'bb-m2m', author: 'Breakthrough Basketball', year: 'n.d.', title: 'Man to man defense', url: 'https://www.breakthroughbasketball.com/defense/Man-to-Man-Defense', opened: OPENED },
@@ -39,6 +40,7 @@ export const m03: Module = {
         { text: 'Stay between your player and the ball, and see both at all times. Keep your head looking between them so you never have to turn it.', label: 'convention', sources: ['bb-help'] },
         { text: 'One pass away: up the line, about a third to a half of the way toward the ball, with a hand or foot in the passing lane. Close stance, square to your player.', label: 'convention', sources: ['bb-help', 'jhuber-m2m'] },
         { text: 'Two passes away: at least one foot on the rim line (the line down the middle of the floor), in an open stance, square to the space between ball and player.', label: 'convention', sources: ['bb-help', 'jhuber-m2m'] },
+        { text: 'A college playbook (Washington\'s pack line) puts the off-ball defender about halfway between their player and the ball, a step off the line, so they see both: "Positioning is your help." Compare it with the deny position above.', label: 'contested', sources: ['uw-pack3'] },
         { text: 'Whether one-pass-away defenders deny the catch or sit back and contest it is a team choice. Programs disagree; The Floor\'s man-to-man denies.', label: 'contested', sources: ['bb-help'] },
       ],
       scenes: [
@@ -54,7 +56,7 @@ export const m03: Module = {
       read: [{ source: 'jhuber-m2m', note: 'the closeout section' }],
       ideas: [
         { text: '"Move on the pass. Anticipate pass. Don\'t react and be slow." The closeout starts when the ball leaves the passer\'s hands, not on the catch.', label: 'convention', sources: ['jhuber-m2m'] },
-        { text: 'Sprint, then chop your steps, both hands high, weight back, so you arrive balanced.', label: 'convention', sources: ['jhuber-m2m'] },
+        { text: 'Sprint, then chop your steps, both hands high, weight back, so you arrive balanced. Washington\'s playbook says the same: move on the air time of the pass, sprint, chop near the target, high active hands.', label: 'convention', sources: ['jhuber-m2m', 'uw-pack3'] },
         { text: 'Finish about an arm\'s length away, with your top foot on the shooter\'s top foot.', label: 'convention', sources: ['jhuber-m2m'] },
       ],
       check: [
