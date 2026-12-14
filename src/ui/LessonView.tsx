@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { moduleById } from '../course'
-import { LABEL_NAME } from '../course/types'
+import { KIND_NAME, LABEL_NAME } from '../course/types'
 import { Floor } from '../floor/Floor'
 import { useRepo } from './context'
 import { QuestionCard } from './Question'
@@ -35,7 +35,7 @@ export function LessonView({ moduleId, index, onBack, onNext }: { moduleId: stri
             <ul className="read">
               {l.read.map((r) => {
                 const s = m.sources.find((x) => x.id === r.source)!
-                return <li key={r.source}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <span className="muted">· {s.author}{r.note ? ` · ${r.note}` : ''}</span></li>
+                return <li key={r.source}><span className={`kind k-${s.kind ?? 'article'}`}>{KIND_NAME[s.kind ?? 'article']}</span> <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <span className="muted">· {s.author}{r.note ? ` · ${r.note}` : ''}</span></li>
               })}
             </ul>
             <p className="muted small">Reading the source yourself is part of the lesson. The key ideas below are a summary, not a replacement.</p>

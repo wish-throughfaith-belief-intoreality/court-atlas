@@ -16,8 +16,8 @@ export const m07: Module = {
     { id: 'haefner-3', author: 'Haefner, J.', year: 'n.d.', title: '3 things on offense every youth coach should teach', publisher: 'Breakthrough Basketball', url: 'https://www.breakthroughbasketball.com/offense/3-every-youth', opened: OPENED },
     { id: 'peel17', author: 'Peel, A.', year: '2017', title: 'Eight principles for sound offense', publisher: 'Coaching Toolbox', url: 'https://coachingtoolbox.net/eight-principles-for-sound-offense', opened: OPENED },
     { id: 'bfc-4o1i', author: 'Basketball for Coaches', year: 'n.d.', title: '4 out 1 in motion offense: Complete coaching guide', url: 'https://www.basketballforcoaches.com/4-out-1-in-offense/', opened: OPENED },
-    { id: 'fiba26', author: 'FIBA', year: '2026', title: 'Official basketball rules 2026 (v1.0)', url: 'https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf', opened: OPENED },
-    { id: 'liu26', author: 'Liu, Y., Zhang, W., Zhang, M., Su, Q., & Xu, X.', year: '2026', title: 'Beyond traditional metrics: A systematic review of spatial and spatiotemporal indicators in 5-on-5 basketball', publisher: 'Journal of Sports Science and Medicine, 25(3), 586–605', url: 'https://www.jssm.org/jssm-25-586.xml-Fulltext', opened: OPENED },
+    { id: 'fiba26', author: 'FIBA', year: '2026', title: 'Official basketball rules 2026 (v1.0)', url: 'https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf', opened: OPENED, kind: 'rules' },
+    { id: 'liu26', author: 'Liu, Y., Zhang, W., Zhang, M., Su, Q., & Xu, X.', year: '2026', title: 'Beyond traditional metrics: A systematic review of spatial and spatiotemporal indicators in 5-on-5 basketball', publisher: 'Journal of Sports Science and Medicine, 25(3), 586–605', url: 'https://www.jssm.org/jssm-25-586.xml-Fulltext', opened: OPENED, kind: 'research' },
   ],
   lessons: [
     {

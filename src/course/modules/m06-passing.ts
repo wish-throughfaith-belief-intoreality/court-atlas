@@ -14,10 +14,10 @@ export const m06: Module = {
   goal: 'Pick the right pass for the situation, teach passes that arrive "on time and on target", teach catching as its own skill, and design drills that give players many real passing decisions.',
   sources: [
     { id: 'bb-pass', author: 'Breakthrough Basketball', year: 'n.d.', title: 'Basketball passing fundamentals, drills, & tips', url: 'https://www.breakthroughbasketball.com/fundamentals/passing', opened: OPENED },
-    { id: 'kn-pass', author: 'Krause, J. V., & Nelson, C.', year: 'n.d.', title: 'Principles of passing and catching (excerpt from Basketball skills & drills, 4th ed.)', publisher: 'Human Kinetics', url: 'https://us.humankinetics.com/blogs/excerpt/principles-of-passing-and-catching', opened: OPENED },
-    { id: 'jrnba-pass', author: 'Jr. NBA', year: 'n.d.', title: 'Passing', url: 'https://jr.nba.com/passing', opened: OPENED },
+    { id: 'kn-pass', author: 'Krause, J. V., & Nelson, C.', year: 'n.d.', title: 'Principles of passing and catching (excerpt from Basketball skills & drills, 4th ed.)', publisher: 'Human Kinetics', url: 'https://us.humankinetics.com/blogs/excerpt/principles-of-passing-and-catching', opened: OPENED, kind: 'book' },
+    { id: 'jrnba-pass', author: 'Jr. NBA', year: 'n.d.', title: 'Passing', url: 'https://jr.nba.com/passing', opened: OPENED, kind: 'federation' },
     { id: 'uga-pass', author: 'UGA PEDB Program', year: 'n.d.', title: 'Fundamentals: Passing', publisher: 'University of Georgia Open (CC BY 4.0)', url: 'https://open.online.uga.edu/basketball/chapter/2-fundamentals-passing/', opened: OPENED },
-    { id: 'klus12', author: 'Klusemann, M. J., Pyne, D. B., Foster, C., & Drinkwater, E. J.', year: '2012', title: 'Optimising technical skills and physical loading in small-sided basketball games', publisher: 'Journal of Sports Sciences, 30(14), 1463–1471', url: 'https://core.ac.uk/download/357371684.pdf', opened: OPENED },
+    { id: 'klus12', author: 'Klusemann, M. J., Pyne, D. B., Foster, C., & Drinkwater, E. J.', year: '2012', title: 'Optimising technical skills and physical loading in small-sided basketball games', publisher: 'Journal of Sports Sciences, 30(14), 1463–1471', url: 'https://core.ac.uk/download/357371684.pdf', opened: OPENED, kind: 'research' },
   ],
   lessons: [
     {

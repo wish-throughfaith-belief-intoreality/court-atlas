@@ -13,8 +13,8 @@ export const m10: Module = {
   passMark: 0.8,
   goal: 'Write a practice plan that starts on time, sequences drills by intensity and purpose, keeps everyone moving, and closes with a clear message, using Canada Basketball\'s planning rules.',
   sources: [
-    { id: 'mk-plan', author: 'Miniscalco, K., & Kot, G.', year: 'n.d.', title: 'Creating successful practice plans (excerpt from Survival guide for coaching youth basketball, 2nd ed.)', publisher: 'Human Kinetics', url: 'https://us.humankinetics.com/blogs/excerpt/creating-successful-practice-plans', opened: OPENED },
-    { id: 'cb-l2t', author: 'Coaching Association of Canada & Canada Basketball', year: '2022', title: 'Learn to train modified games: Reference material (v2.1)', url: 'https://basketball.on.ca/wp-content/uploads/2026/01/L2T-Reference-Material.pdf', opened: OPENED },
+    { id: 'mk-plan', author: 'Miniscalco, K., & Kot, G.', year: 'n.d.', title: 'Creating successful practice plans (excerpt from Survival guide for coaching youth basketball, 2nd ed.)', publisher: 'Human Kinetics', url: 'https://us.humankinetics.com/blogs/excerpt/creating-successful-practice-plans', opened: OPENED, kind: 'book' },
+    { id: 'cb-l2t', author: 'Coaching Association of Canada & Canada Basketball', year: '2022', title: 'Learn to train modified games: Reference material (v2.1)', url: 'https://basketball.on.ca/wp-content/uploads/2026/01/L2T-Reference-Material.pdf', opened: OPENED, kind: 'federation' },
     { id: 'huber-week2', author: 'Huber, J.', year: 'n.d.', title: 'Win the week: 5 basketball practice planning strategies that actually work', publisher: 'Breakthrough Basketball', url: 'https://www.breakthroughbasketball.com/coaching/practice-tips-one', opened: OPENED },
   ],
   lessons: [

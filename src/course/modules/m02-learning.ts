@@ -13,11 +13,11 @@ export const m02: Module = {
   passMark: 0.8,
   goal: 'Tell practice that looks good from practice that sticks, and use the research on retrieval, practice scheduling and constraints to decide how to run a drill. Every later module on drills and practice builds on this one.',
   sources: [
-    { id: 'sb15', author: 'Soderstrom, N. C., & Bjork, R. A.', year: '2015', title: 'Learning versus performance: An integrative review', publisher: 'Perspectives on Psychological Science, 10(2), 176–199', url: 'https://pubmed.ncbi.nlm.nih.gov/25910388/', opened: OPENED },
-    { id: 'rk06', author: 'Roediger, H. L., III, & Karpicke, J. D.', year: '2006', title: 'Test-enhanced learning: Taking memory tests improves long-term retention', publisher: 'Psychological Science, 17(3), 249–255', url: 'https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf', opened: OPENED },
-    { id: 'czyz24', author: 'Czyż, S. H., Wójcik, A. M., Solarská, P., & Kiper, P.', year: '2024', title: 'High contextual interference improves retention in motor learning: Systematic review and meta-analysis', publisher: 'Scientific Reports, 14, 15974', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11237090/', opened: OPENED },
+    { id: 'sb15', author: 'Soderstrom, N. C., & Bjork, R. A.', year: '2015', title: 'Learning versus performance: An integrative review', publisher: 'Perspectives on Psychological Science, 10(2), 176–199', url: 'https://pubmed.ncbi.nlm.nih.gov/25910388/', opened: OPENED, kind: 'research' },
+    { id: 'rk06', author: 'Roediger, H. L., III, & Karpicke, J. D.', year: '2006', title: 'Test-enhanced learning: Taking memory tests improves long-term retention', publisher: 'Psychological Science, 17(3), 249–255', url: 'https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf', opened: OPENED, kind: 'research' },
+    { id: 'czyz24', author: 'Czyż, S. H., Wójcik, A. M., Solarská, P., & Kiper, P.', year: '2024', title: 'High contextual interference improves retention in motor learning: Systematic review and meta-analysis', publisher: 'Scientific Reports, 14, 15974', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11237090/', opened: OPENED, kind: 'research' },
     { id: 'huber-cla', author: 'Huber, J.', year: 'n.d.', title: 'A coach\'s guide to the constraints-led approach in basketball', publisher: 'Breakthrough Basketball', url: 'https://www.breakthroughbasketball.com/coaching/constraint-led-approach', opened: OPENED },
-    { id: 'jrnba-curr2', author: 'Jr. NBA', year: 'n.d.', title: 'Jr. NBA instructional curriculum', url: 'https://jr.nba.com/jr-nba-instructional-curriculum', opened: OPENED },
+    { id: 'jrnba-curr2', author: 'Jr. NBA', year: 'n.d.', title: 'Jr. NBA instructional curriculum', url: 'https://jr.nba.com/jr-nba-instructional-curriculum', opened: OPENED, kind: 'federation' },
   ],
   lessons: [
     {

@@ -13,7 +13,7 @@ export const m03: Module = {
   passMark: 0.8,
   goal: 'Teach a man-to-man defender where to stand and how to move: on the ball, one pass away, two passes away, closing out and helping. You will place defenders on The Floor and be scored on it.',
   sources: [
-    { id: 'jhuber-m2m', author: 'Huber, J.', year: 'n.d.', title: 'Man to man defense (coaching clinic notes)', publisher: 'ncacoach.org', url: 'https://ncacoach.org/wp-content/uploads/2022/07/BB-Jim-Huber-Man-to-Man-Defense.pdf', opened: OPENED },
+    { id: 'jhuber-m2m', author: 'Huber, J.', year: 'n.d.', title: 'Man to man defense (coaching clinic notes)', publisher: 'ncacoach.org', url: 'https://ncacoach.org/wp-content/uploads/2022/07/BB-Jim-Huber-Man-to-Man-Defense.pdf', opened: OPENED, kind: 'clinic' },
     { id: 'bb-help', author: 'Breakthrough Basketball', year: 'n.d.', title: 'Basketball weak side defense and how to establish good help positioning', url: 'https://www.breakthroughbasketball.com/defense/help-positioning', opened: OPENED },
     { id: 'bb-m2m', author: 'Breakthrough Basketball', year: 'n.d.', title: 'Man to man defense', url: 'https://www.breakthroughbasketball.com/defense/Man-to-Man-Defense', opened: OPENED },
   ],

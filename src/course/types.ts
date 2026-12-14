@@ -18,6 +18,22 @@ export interface Source {
   url: string
   /** Date the page was opened when the module was written. */
   opened: string
+  /** What kind of source it is; shown as a tag. Defaults to article. */
+  kind?: SourceKind
+}
+
+export type SourceKind = 'article' | 'research' | 'rules' | 'federation' | 'clinic' | 'book' | 'video' | 'film' | 'playbook'
+
+export const KIND_NAME: Record<SourceKind, string> = {
+  article: 'Article',
+  research: 'Research',
+  rules: 'Rule book',
+  federation: 'Federation manual',
+  clinic: 'Coach clinic notes',
+  book: 'Book',
+  video: 'Video',
+  film: 'Film breakdown',
+  playbook: 'Pro / college playbook',
 }
 
 export interface Idea {

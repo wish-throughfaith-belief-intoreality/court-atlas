@@ -291,3 +291,5 @@ a { color: var(--accent2); }
 .moment.passed { border: 1px solid var(--accent); box-shadow: 0 0 60px -20px rgba(255, 122, 26, 0.8); animation: glowin 1.4s ease; }
 .missed { padding-left: 18px; }
 .ring span { display: flex; align-items: center; justify-content: center; }
+.kind { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; opacity: .85; margin-left: 4px }
+.k-video, .k-film { color: #f2994a } .k-research { color: #6fcf97 } .k-rules, .k-federation { color: #56ccf2 } .k-clinic, .k-book, .k-playbook { color: #bb8fce } .k-article { color: #aaa }

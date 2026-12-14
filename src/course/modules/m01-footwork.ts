@@ -15,11 +15,11 @@ export const m01: Module = {
   sources: [
     { id: 'bb-jumpstop', author: 'Breakthrough Basketball', year: 'n.d.', title: 'How to quickly improve your players\' balance, footwork, and overall basketball skills', url: 'https://www.breakthroughbasketball.com/drills/jumpstops', opened: OPENED },
     { id: 'huber', author: 'Huber, J.', year: 'n.d.', title: '7 elite basketball footwork drills for youth and high school', publisher: 'Breakthrough Basketball', url: 'https://www.breakthroughbasketball.com/drills/best-footwork-drills', opened: OPENED },
-    { id: 'jrnba-curr', author: 'Jr. NBA', year: 'n.d.', title: 'Jr. NBA instructional curriculum', url: 'https://jr.nba.com/jr-nba-instructional-curriculum', opened: OPENED },
-    { id: 'jrnba-pivot', author: 'Jr. NBA', year: 'n.d.', title: 'Pivot foot', url: 'https://jr.nba.com/pivot-foot', opened: OPENED },
+    { id: 'jrnba-curr', author: 'Jr. NBA', year: 'n.d.', title: 'Jr. NBA instructional curriculum', url: 'https://jr.nba.com/jr-nba-instructional-curriculum', opened: OPENED, kind: 'federation' },
+    { id: 'jrnba-pivot', author: 'Jr. NBA', year: 'n.d.', title: 'Pivot foot', url: 'https://jr.nba.com/pivot-foot', opened: OPENED, kind: 'federation' },
     { id: 'sloan', author: 'Sloan, T.', year: '2026', title: 'Pivot foot recognition is key to calling traveling correctly', publisher: 'Referee', url: 'https://www.referee.com/pivot-foot-key-calling-traveling-correctly/', opened: OPENED },
-    { id: 'usab', author: 'USA Basketball', year: '2020', title: 'USA Basketball: Fundamental coaching principles', publisher: 'PHE America', url: 'https://www.pheamerica.org/?p=4749', opened: OPENED },
-    { id: 'wootten', author: 'Wootten, M., & Wootten, J.', year: 'n.d.', title: 'Stationary moves are a key offensive skill (excerpt from Coaching Basketball Successfully, 3rd ed.)', publisher: 'Human Kinetics', url: 'https://us.humankinetics.com/blogs/excerpt/stationary-moves-are-a-key-offensive-skill', opened: OPENED },
+    { id: 'usab', author: 'USA Basketball', year: '2020', title: 'USA Basketball: Fundamental coaching principles', publisher: 'PHE America', url: 'https://www.pheamerica.org/?p=4749', opened: OPENED, kind: 'federation' },
+    { id: 'wootten', author: 'Wootten, M., & Wootten, J.', year: 'n.d.', title: 'Stationary moves are a key offensive skill (excerpt from Coaching Basketball Successfully, 3rd ed.)', publisher: 'Human Kinetics', url: 'https://us.humankinetics.com/blogs/excerpt/stationary-moves-are-a-key-offensive-skill', opened: OPENED, kind: 'book' },
   ],
   lessons: [
     {

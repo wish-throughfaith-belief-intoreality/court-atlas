@@ -13,12 +13,12 @@ export const m08: Module = {
   passMark: 0.8,
   goal: 'Teach a legal, effective ball screen from both the screener\'s and handler\'s side, name the five main defensive coverages and what each gives up, and read them on The Floor.',
   sources: [
-    { id: 'fiba26-pnr', author: 'FIBA', year: '2026', title: 'Official basketball rules 2026 (v1.0), Article 33 (screening)', url: 'https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf', opened: OPENED },
+    { id: 'fiba26-pnr', author: 'FIBA', year: '2026', title: 'Official basketball rules 2026 (v1.0), Article 33 (screening)', url: 'https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf', opened: OPENED, kind: 'rules' },
     { id: 'haefner-pnr', author: 'Haefner, J.', year: 'n.d.', title: 'Executing the basketball pick and roll', publisher: 'Breakthrough Basketball', url: 'https://www.breakthroughbasketball.com/fundamentals/pick-and-roll', opened: OPENED },
     { id: 'bfc-pnr', author: 'Basketball for Coaches', year: 'n.d.', title: 'Pick and roll for basketball (offensive guide)', url: 'https://www.basketballforcoaches.com/pick-and-roll/', opened: OPENED },
     { id: 'bb-cov', author: 'Breakthrough Basketball', year: 'n.d.', title: 'How to defend and shut down the pick and roll: 4 types of coverages', url: 'https://www.breakthroughbasketball.com/fundamentals/defending-pick-and-roll-coverages', opened: OPENED },
     { id: 'logalbo', author: 'Haefner, J.', year: 'n.d.', title: 'Ball screen defense: Ice, drop, and switch (Nick LoGalbo\'s coverages)', publisher: 'Breakthrough Basketball', url: 'https://www.breakthroughbasketball.com/defense/3-ball-screen-logalbo', opened: OPENED },
-    { id: 'amatria25', author: 'Amatria, M., Iván-Baragaño, I., Losada, J. L., & Maneiro, R.', year: '2025', title: 'Analysis of the use, effectiveness, and efficiency of the pick and roll in elite women\'s basketball', publisher: 'Frontiers in Sports and Active Living', url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12078336/', opened: OPENED },
+    { id: 'amatria25', author: 'Amatria, M., Iván-Baragaño, I., Losada, J. L., & Maneiro, R.', year: '2025', title: 'Analysis of the use, effectiveness, and efficiency of the pick and roll in elite women\'s basketball', publisher: 'Frontiers in Sports and Active Living', url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12078336/', opened: OPENED, kind: 'research' },
   ],
   lessons: [
     {
