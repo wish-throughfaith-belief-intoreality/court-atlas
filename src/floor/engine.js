@@ -68,6 +68,11 @@ const SCHEMES = [
      (gaps, goalie, ball-side corner, smash down, side ride), with the dropper and zoner as charted from film. */
   { id: "nomid", name: "No middle (side)", desc: "Keep it on one side. Gaps jump to the ball, the goalie owns the baseline.", zones: false, nomid: true,
     note: "No middle. Keep the ball on one side of the floor. On the ball, sit between your man and the middle, feet toward the sideline. One pass away, jump to the ball and sit in the gap. The goalie — the help-side defender nearest the rim — waits on the ball side of the lane for the baseline drive." },
+  /* New for Court Atlas. Modelled on Carleton (Dave Smart) as described by Hoop Vision (Sperber, 2020): force every
+     right-handed driver to his left hand. On the offense's left side that is the sideline, so it plays like no-middle;
+     on the right side it is the middle, so it plays like a pack line with help waiting in the gaps. Rules are our model. */
+  { id: "weak", name: "Force weak hand (left)", desc: "Force left everywhere: no-middle on the left side, pack line on the right.", zones: false, weak: true,
+    note: "Force the weak hand. Every on-ball defender shades the driver's right hand and sends him left. On the offense's left side that means the sideline, so the defense plays no-middle. On the right side, left means the middle, so the help packs in and waits in the gaps for him." },
   { id: "z23", name: "2-3 zone", desc: "Two guards own top-to-wing, three bigs own corner-to-corner.", zones: true,
     mirror: [1, 0, 3, 2, 4],
     roles: [
@@ -344,7 +349,9 @@ function liveScreener(off, ball, staticBoard) {
 const NB = { RIM: { x: 75, y: 15.75 }, L: 50.5, R: 99.5, FT: 58 };
 function nNorm(x, y) { const l = Math.hypot(x, y) || 1; return { x: x / l, y: y / l }; }
 function nClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+let NM_FORCE = 0;   // set by the weak-hand scheme to force one direction everywhere
 function nForceSide(B) {
+  if (NM_FORCE) return NM_FORCE;
   if (B.x >= NB.L && B.x <= NB.R && B.y >= NB.FT) return -1;          // up top: send it left (weak hand)
   const mem = KF ? KF.mem : BOARD.mem, prev = mem.nmSide;
   const s = prev === -1 ? (B.x < 79 ? -1 : 1) : prev === 1 ? (B.x < 71 ? -1 : 1) : (B.x < 75 ? -1 : 1);
@@ -479,6 +486,7 @@ function solveNoMiddle(off, ball, staticBoard) {
 function solveDefense(schemeId, off, ball, coverageId, staticBoard) {
   const sc = scheme(schemeId);
   if (sc.nomid) return solveNoMiddle(off, ball, staticBoard);
+  if (sc.weak) return solveWeakHand(off, ball, coverageId, staticBoard);
   if (sc.zones) {
     const reg = ballRegion(ball);
     const flip = reg.side < 0 && reg.zone !== "top";
@@ -551,6 +559,29 @@ function solveDefense(schemeId, off, ball, coverageId, staticBoard) {
     res.push({ x: gap.x, y: gap.y, label: "Nail", role: "Help", color: "#7A5BA6", zone: false, guards: i });
   });
   return separate(res, handler);
+}
+/* Weak hand: data -x is the offense's left (the board is drawn mirrored, basket at the bottom). */
+const WEAK_DIR = -1;
+function weakSide(ball) { return WEAK_DIR < 0 ? ball.x <= 55 : ball.x >= 45; }
+function solveWeakHand(off, ball, coverageId, staticBoard) {
+  if (weakSide(ball)) {
+    NM_FORCE = WEAK_DIR;
+    try { return solveNoMiddle(off, ball, staticBoard); } finally { NM_FORCE = 0; }
+  }
+  const res = solveDefense("man", off, ball, coverageId, staticBoard);
+  return res.map((d, i) => {
+    if (d.label === "On ball") {
+      // shade the driver's right hand: sit a step to that side so the only way is left, into the middle
+      const p = clampPt(d.x - WEAK_DIR * 6, d.y);
+      return Object.assign({}, d, { x: p.x, y: p.y, label: "Force L" });
+    }
+    if (d.label === "Deny") {
+      // pack line: halfway to the ball, a step inside the arc, instead of denying
+      const man = off[i], q = toward(toward(man, ball, .45), RIM, .18);
+      return Object.assign({}, d, { x: q.x, y: q.y, label: "Pack", role: "Pack" });
+    }
+    return d;
+  });
 }
 function compareId() { return S.schemeId === "man" ? "nomid" : S.schemeId === "nomid" ? "man" : null; }
 
@@ -693,9 +724,9 @@ function sizeCourt() {
   dirty = true;
 }
 const RO = window.ResizeObserver ? new ResizeObserver(sizeCourt) : null; if (RO) RO.observe(court); else window.addEventListener("resize", sizeCourt);
-function L(x) { return x + "%"; } function T(y) { return (100 - y) + "%"; }
+function L(x) { return (100 - x) + "%"; } function T(y) { return (100 - y) + "%"; }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
-function px(x) { return (x / 100 * W).toFixed(2); } function py(y) { return ((100 - y) / 100 * W).toFixed(2); }
+function px(x) { return ((100 - x) / 100 * W).toFixed(2); } function py(y) { return ((100 - y) / 100 * W).toFixed(2); }
 
 // Persistent token elements, moved with transform only (no layout work per frame).
 const top = $("topLay");
@@ -826,6 +857,12 @@ function defenseText(offPos, ball, sim) {
   let dk, dn;
   try {
     if (sc.zones) { const m = KF ? KF.mem : null; dk = sc.name; dn = (sc.regionNotes && sc.regionNotes[ballRegion(refBall).zone]) || sc.note; }
+    else if (sc.weak) {
+      const left = weakSide(refBall);
+      dk = sc.name + (left ? " · Left side: no middle" : " · Right side: force middle");
+      dn = left ? "Left side. Forcing his left hand here means forcing the sideline, so the defense plays no-middle: gaps jump to the ball and the goalie waits for the baseline drive. " + sc.note
+                : "Right side. Forcing his left hand here means forcing him into the middle, where the help is already packed in the gaps. Off the ball, sit halfway to the ball a step inside the arc instead of denying. " + sc.note;
+    }
     else if (sc.nomid) {
       const c = nmContext(refOff, refBall);
       dk = sc.name + (c.live ? (c.sideScreen ? " · Ice" : " · Drop") : c.drive ? " · Baseline drive" : c.breach ? " · Breach" : "");
@@ -933,7 +970,7 @@ $("scrub").addEventListener("click", e => {
 });
 function courtPoint(e) {
   const r = court.getBoundingClientRect();
-  return { x: Math.max(3, Math.min(97, ((e.clientX - r.left) / r.width) * 100)),
+  return { x: Math.max(3, Math.min(97, 100 - ((e.clientX - r.left) / r.width) * 100)),
     y: Math.max(3, Math.min(97, 100 - ((e.clientY - r.top) / r.height) * 100)) };
 }
 court.addEventListener("pointerdown", e => {

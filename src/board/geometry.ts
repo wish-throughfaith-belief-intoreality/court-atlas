@@ -1,13 +1,14 @@
 // Line geometry for the board: simplify a drawn stroke, smooth it, walk it
 // for animation, and draw the coaching notation (zigzag dribble, screen bar,
 // arrowheads). Board points use Floor coordinates (y up from the baseline);
-// toSvg flips y for the 0-100 SVG viewBox.
+// toSvg flips y for the 0-100 SVG viewBox and mirrors x, so with the basket at the
+// bottom the offense's left is on the right of the screen (coaches' convention).
 
 import { getStroke } from 'perfect-freehand'
 import { getArrow } from 'perfect-arrows'
 import type { Pt } from './model'
 
-export const toSvg = (p: Pt) => ({ x: p.x, y: 100 - p.y })
+export const toSvg = (p: Pt) => ({ x: 100 - p.x, y: 100 - p.y })
 const f = (n: number) => +n.toFixed(2)
 
 /** Ramer-Douglas-Peucker: keep the shape, drop the jitter. */
@@ -129,7 +130,7 @@ export function passPoint(a: Pt, b: Pt, t: number): Pt {
   const [, , cx, cy] = getArrow(s.x, s.y, e.x, e.y, { bow: 0.12, stretch: 0.3 })
   const u = 1 - t
   const x = u * u * s.x + 2 * u * t * cx + t * t * e.x, y = u * u * s.y + 2 * u * t * cy + t * t * e.y
-  return { x, y: 100 - y }
+  return { x: 100 - x, y: 100 - y }
 }
 
 /** Freehand ink outline as an SVG path (perfect-freehand). Points are in SVG space already. */

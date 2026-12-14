@@ -15,6 +15,8 @@ import { m13 } from './modules/m13-defensive-systems'
 import { m14 } from './modules/m14-elevator'
 import { m15 } from './modules/m15-inbounds'
 import { m16 } from './modules/m16-rebounding'
+import { m17 } from './modules/m17-college-offense'
+import * as ex from './deepen/expert'
 import * as d1 from './deepen/batch1'
 import * as d2 from './deepen/batch2'
 import * as d3 from './deepen/batch3'
@@ -38,6 +40,10 @@ m13.practice = d3.p13; m13.test.push(...d3.t13)
 m14.practice = d3.p14; m14.test.push(...d3.t14)
 m15.practice = d3.p15; m15.test.push(...d3.t15)
 
+// Expert lessons: shooting biomechanics (Module 4) and the weak-hand defence (Module 13).
+m04.lessons.push(ex.SHOT_LESSON); m04.sources.push(...ex.SHOT_SOURCES); m04.test.push(...ex.SHOT_TEST); m04.practice!.push(...ex.SHOT_PRACTICE)
+m13.lessons.push(ex.WEAK_LESSON); m13.sources.push(...ex.WEAK_SOURCES); m13.test.push(...ex.WEAK_TEST); m13.practice!.push(...ex.WEAK_PRACTICE)
+
 // "By the numbers" tables: add their sources to the module and attach each table to its lesson.
 for (const d of DATA) {
   const m = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15].find((x) => x.id === d.module)
@@ -49,7 +55,7 @@ for (const d of DATA) {
 }
 
 /** Every written module. Add new modules here. */
-export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15, m16].sort((a, b) => a.number - b.number)
+export const MODULES: Module[] = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15, m16, m17].sort((a, b) => a.number - b.number)
 
 /** The course plan: modules still being written from sources. */
 const PLAN: { id: string; title: string; region: RegionId; tier: Tier }[] = [
@@ -76,6 +82,7 @@ const PLAN: { id: string; title: string; region: RegionId; tier: Tier }[] = [
   { id: 'systems-defense', title: 'Defensive systems: pack line, no-middle, zones', region: 'defense', tier: 'building' },
   { id: 'elevator', title: 'Elevator screen plays', region: 'offense', tier: 'building' },
   { id: 'blob-slob', title: 'Out-of-bounds plays (BLOB and SLOB)', region: 'offense', tier: 'building' },
+  { id: 'college-offense', title: 'College offence: UConn, Virginia and Kansas', region: 'offense', tier: 'building' },
   { id: 'transition', title: 'Transition offense and defense', region: 'offense', tier: 'building' },
   { id: 'press', title: 'Presses and press breaks', region: 'defense', tier: 'building' },
   { id: 'system', title: 'Choosing a system for your players', region: 'craft', tier: 'complex' },

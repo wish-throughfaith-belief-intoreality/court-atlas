@@ -47,8 +47,13 @@ Your progress lives in the browser (IndexedDB) on that laptop. Use **Settings â†
 | 14 | Elevator screen plays (The Floor) | Offense |
 | 15 | Out-of-bounds plays: BLOB and SLOB (The Floor) | Offense |
 | 16 | Rebounding: where misses go and how to win them | Fundamentals |
+| 17 | College offence: UConn, Virginia and Kansas (The Floor) | Offense |
 
 Planned modules appear on the course map as "being written".
+
+## The Floor's orientation
+
+The basket is at the bottom and the court is drawn mirrored, so the offense's left is on the right of the screen, as a player facing the basket sees it. Set data uses x < 50 for the offense's left.
 
 ## Code map
 

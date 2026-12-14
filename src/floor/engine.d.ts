@@ -16,7 +16,7 @@ export interface FloorSet {
 export interface FloorOptions {
   mode?: 'full' | 'lesson' | 'quiz'
   set?: string
-  scheme?: 'man' | 'nomid' | 'z23' | 'z131' | 'box1'
+  scheme?: 'man' | 'nomid' | 'weak' | 'z23' | 'z131' | 'box1'
   coverage?: 'drop' | 'level' | 'hedge' | 'switch' | 'blitz' | 'ice'
   beat?: number
   sets?: FloorSet[]

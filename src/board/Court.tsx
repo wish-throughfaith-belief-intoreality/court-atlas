@@ -67,7 +67,7 @@ export function Court({ play, step, tool, anim, ghost, offenseOnly, readOnly, on
 
   const at = (e: React.PointerEvent): Pt => {
     const r = svg.current!.getBoundingClientRect()
-    return { x: ((e.clientX - r.left) / r.width) * 100, y: 100 - ((e.clientY - r.top) / r.height) * 100 }
+    return { x: 100 - ((e.clientX - r.left) / r.width) * 100, y: 100 - ((e.clientY - r.top) / r.height) * 100 }
   }
 
   const down = (e: React.PointerEvent) => {
@@ -79,8 +79,8 @@ export function Court({ play, step, tool, anim, ghost, offenseOnly, readOnly, on
       if (id) onEdit((pl) => { const n = structuredClone(pl); const st = n.steps[step]; st.actions = st.actions.filter((a) => a.id !== id); st.ink = st.ink.filter((i) => i.id !== id); return n })
       return
     }
-    if (tool === 'pen') { setG({ t: 'ink', pts: [[p.x, 100 - p.y, e.pressure || 0.5]] }); return }
-    const ballHit = Math.hypot(base.ball.x + 2.4 - p.x, base.ball.y + 2.4 - p.y) < 2.2
+    if (tool === 'pen') { setG({ t: 'ink', pts: [[100 - p.x, 100 - p.y, e.pressure || 0.5]] }); return }
+    const ballHit = Math.hypot(base.ball.x - 2.4 - p.x, base.ball.y + 2.4 - p.y) < 2.2
     if (tool === 'move' && ballHit) { setG({ t: 'ball', p }); return }
     const who = hit(base, p, TOK * 1.5, showDef && !offenseOnly)
     if (who < 0) return
@@ -94,7 +94,7 @@ export function Court({ play, step, tool, anim, ghost, offenseOnly, readOnly, on
     const p = at(e)
     if (g.t === 'drag' || g.t === 'ball' || g.t === 'pass') setG({ ...g, p })
     else if (g.t === 'line') { const lp = last(g.pts); if (Math.hypot(lp.x - p.x, lp.y - p.y) > 0.5) setG({ ...g, pts: [...g.pts, p] }) }
-    else if (g.t === 'ink') setG({ ...g, pts: [...g.pts, [p.x, 100 - p.y, e.pressure || 0.5]] })
+    else if (g.t === 'ink') setG({ ...g, pts: [...g.pts, [100 - p.x, 100 - p.y, e.pressure || 0.5]] })
   }
 
   const up = () => {
